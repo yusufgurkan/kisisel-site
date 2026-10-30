@@ -1,0 +1,68 @@
+@AGENTS.md
+
+# kisisel-site
+
+Yusuf Gürkan'ın kişisel portfolyo + blog sitesi. Türkçe öncelikli (İngilizce ileride `/en` altında), tamamen statik, Cloudflare Workers'ta yayınlanacak. Yol haritası ve kararlar: `PLAN.md`.
+
+## Çalışma şekli (en önemli kural)
+Yusuf bu projeyi yaparken öğreniyor.
+- Bir fazın veya bloğun kodunu tek seferde yazma. İşi küçük adımlara böl. Bir adım bitip onaylanmadan sonrakine geçme.
+- Her adımda sırayla anlat: ne yapacağız, neden yapıyoruz (mülakatta anlatılabilecek kısa gerekçe), nasıl doğrulayacağız.
+- Terminal komutlarını (`npm install`, `git`, `wrangler` vb.) Yusuf çalıştırır. Komutu ver, açıkla, çıktısını iste.
+- Dosya oluşturmadan veya değiştirmeden önce sor. Yeni bağımlılık eklemeden önce de sor ve nedenini yaz.
+- Blog yazılarının ve vaka çalışmasının metnini yazma ya da yeniden yazma, yazarları Yusuf. İstenirse yazım hatası öner.
+- Cevaplar Türkçe olsun, teknik terimler İngilizce kalabilir. Direkt ol, gereksiz giriş yapma.
+
+## Stack
+- Next.js 16 (App Router, Turbopack) · React 19 · TypeScript (strict)
+- Tailwind CSS v4: `next.config.ts` içinde `@tailwindcss/turbopack` loader'ı ile yükleniyor, PostCSS config yok. Yanında `@tailwindcss/typography`.
+- MDX: `@next/mdx` + `remark-frontmatter` · Frontmatter: `gray-matter` + `zod` · Kod renklendirme: `rehype-pretty-code`
+- Dark mode: `next-themes`
+- Hosting: Cloudflare Workers static assets (`out/` klasörü)
+- Cache Components ve React Compiler bilinçli olarak **kapalı**.
+- Listede olup henüz kurulmamış paketler, ilgili adıma gelince kurulur.
+
+## Doküman
+- Next.js API'leri için tahmin etme, kurulu sürümün dokümanına bak: `node_modules/next/dist/docs/` (bkz. AGENTS.md).
+- Diğer kütüphaneler için Context7 MCP'yi (kuruluysa) ya da resmi dokümanı kullan.
+
+## Komutlar
+- `npm run dev`: geliştirme sunucusu (http://localhost:3000)
+- `npm run build`: statik çıktıyı `out/` klasörüne üretir
+- `npm run lint`: Next 16'da `next build` lint çalıştırmıyor, commit öncesi bunu ayrıca çalıştır.
+
+## Statik export kuralları (`output: 'export'`)
+- Şunlar **kullanılamaz:** `cookies()`, `headers()`, `proxy` (eski adıyla middleware), ISR, Server Actions, Draft Mode, intercepting routes, `next.config`'deki `rewrites` / `redirects` / `headers`, varsayılan image loader (bu yüzden `images.unoptimized: true`).
+- Dinamik route'larda `generateStaticParams` zorunlu. `dynamicParams` açık olamaz.
+- Route handler'lar sadece `GET` olabilir ve `export const dynamic = 'force-static'` içermeli.
+
+## Klasör yapısı
+- `app/`: rotalar
+- `components/layout`, `components/ui`, `components/mdx`
+- `content/blog/*.mdx`, `content/projects/*.mdx`
+- `lib/`: `site.ts`, `content.ts`, `seo.ts`, `og.tsx`
+- `public/`
+- Site URL'si, isim ve sosyal linkler **sadece** `lib/site.ts`'de durur.
+
+## İçerik kuralları
+- Frontmatter, `lib/content.ts`'deki zod şemasına uymalı. Uymazsa build kırılmalı.
+- Slug = dosya adı, sadece `[a-z0-9-]` karakterleri (Türkçe karakter yok). Etiketler için de aynı kural geçerli.
+- `description` en fazla 160 karakter. Her görselde anlamlı bir `alt` olmalı.
+- Tarihleri `Intl.DateTimeFormat('tr-TR')` ile göster.
+- Türkçe metni küçük harfe çevirirken `toLocaleLowerCase('tr')` kullan (I/ı tuzağı). Slug ve etiketler otomatik üretilmez, baştan ASCII yazılır.
+
+## Stil
+- Ham renk kullanma (hex kodu ya da `text-green-700` gibi sınıflar). Sadece `app/globals.css`'deki token'lar.
+- Fontlarda `latin-ext` subset'i şart (ş, ğ, İ, ı).
+- UI metinleri Türkçe. Kod (değişken, bileşen, dosya adları) İngilizce.
+- `"use client"` sadece gerektiğinde ve gerekçesiyle.
+- Kendi küçük bileşen setimizi kullanıyoruz, UI kit kurulmaz.
+
+## Erişilebilirlik ve SEO
+- Semantik HTML, görünür focus, WCAG AA kontrast, her sayfada tek `h1`.
+- Her sayfanın kendine ait title, description ve canonical'ı olmalı.
+
+## Git
+- Commit mesajları **İngilizce**, Conventional Commits formatında, emir kipinde ve kısa yazılır: `feat: add blog list page`, `fix: ...`, `docs: ...`, `chore: ...`. Yusuf İngilizcesini geliştiriyor; mesajı önerirken Türkçe anlamını da yaz.
+- Proje dokümanları (CLAUDE.md, PLAN.md) ve açıklamalar Türkçe.
+- `.env` dosyaları ve secret'lar commit edilmez. Repo public.
