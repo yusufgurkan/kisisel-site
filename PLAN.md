@@ -12,7 +12,7 @@ Yaşayan yol haritası. Her adım bitince işaretlenir. Çalışma birimi: 1 blo
 
 | Konu             | Karar                                     | Neden                                                                                                                                                                  |
 | ---------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Framework        | Next.js 16 App Router + TypeScript        | Zaten biliyorum, Ders Çınarı ile aynı stack, iş piyasasında geçerli. Astro içerik siteleri için biraz daha hafif ama static export ile o avantajın çoğu zaten geliyor. |
+| Framework        | Next.js 16 App Router + TypeScript        | Ders Çınarı'yı Vite + React SPA olarak yaptım, giriş yapan kullanıcılar için SEO önemli değildi. Blogda durum tersi: her yazı build'de hazır HTML olmalı, title/description/OG görseli sayfada bulunmalı. Next'in static export'u, metadata API'si ve `opengraph-image`'ı bunları hazır veriyor, React bilgim aynen geçerli. Astro biraz daha hafif ama static export ile o avantajın çoğu geliyor. |
 | Render           | `output: 'export'` (tam statik)           | Sunucu yok: maliyet sıfır, saldırı yüzeyi minimum, Cloudflare'de adaptör gerekmiyor.                                                                                   |
 | MDX              | `@next/mdx`                               | `next-mdx-remote` arşivlendi ve CVE-2026-0969 (kritik RCE) çıktı. İçerik yerel olduğu için "remote" derlemeye gerek yok.                                               |
 | Frontmatter      | `gray-matter` + `zod`                     | Hatalı içerik (160 karakteri aşan description, Türkçe karakterli slug) build'de yakalanır.                                                                             |
@@ -20,10 +20,10 @@ Yaşayan yol haritası. Her adım bitince işaretlenir. Çalışma birimi: 1 blo
 | Stil             | Tailwind v4 + typography + CSS token'ları | Tasarım değişince sadece token'lar değişir.                                                                                                                            |
 | UI               | Kendi 8-10 küçük bileşenim                | UI kit bu ölçekte bağımlılık ve başka birinin görsel kimliğini getirir. Her satırı açıklayabilirim.                                                                    |
 | Cache Components | Kapalı                                    | Sitede dinamik içerik yok, gereksiz karmaşıklık.                                                                                                                       |
-| Hosting          | Cloudflare Workers static assets          | Statik istekler ücretsiz ve limitsiz, Ders Çınarı ile aynı panel.                                                                                                      |
+| Hosting          | Cloudflare Pages (Git entegrasyonu)       | Statik site için en sade yol, Ders Çınarı'yla aynı platform ve `_headers` deneyimi. Geçici link temiz: `yusufgurkan.pages.dev` (Workers'ta `yusufgurkan.gurkantechnology.workers.dev` olurdu). Cloudflare'in yeni yatırımları Workers'ta, ama statik sitede fark yok ve çıktı (`out/`) taşınabilir. Wrangler gerekmiyor. |
 | Analitik         | Cloudflare Web Analytics                  | Ücretsiz ve çerezsiz, KVKK çerez banner'ı gerekmiyor.                                                                                                                  |
 | Yorum / form     | Yok                                       | Spam, moderasyon ve KVKK yükü. Yerine e-posta ve LinkedIn.                                                                                                             |
-| Alan adı         | Şimdilik `*.workers.dev`                  | Maliyet. URL sadece `lib/site.ts`'de durduğu için taşımak kolay.                                                                                                       |
+| Alan adı         | Şimdilik `yusufgurkan.pages.dev`, ileride `yusufgurkan.com` (blog `/blog` altında, alt alan adı değil) | Maliyet. URL sadece `lib/site.ts`'de durduğu için taşımak kolay.                                                                                                       |
 
 ## Faz 0: Hazırlık ve risk testi (1-2 blok)
 
@@ -33,7 +33,7 @@ Yaşayan yol haritası. Her adım bitince işaretlenir. Çalışma birimi: 1 blo
 - [x] 4. `output: 'export'` + ilk `npm run build` → `out/`
 - [x] 5. Tek bir MDX sayfası (`@next/mdx`)
 - [x] 6. OG image + Türkçe glif testi ("Çınar Şükrü Ğİı"). Varsayılan font Geist Türkçe harfleri içeriyor ama sadece Regular. R1 kapandı.
-- [ ] 7. Cloudflare Workers'a ilk deploy (workers.dev)
+- [ ] 7. Cloudflare Pages'e ilk deploy (`yusufgurkan.pages.dev`) + R8 ölçümü
 
 ## Faz 1: MVP (≈ 5 kod bloğu + paralel içerik, 4-6 hafta sonu)
 
@@ -79,7 +79,7 @@ Yaşayan yol haritası. Her adım bitince işaretlenir. Çalışma birimi: 1 blo
 | #   | Risk                                                                                        | Önlem                                                                                           |
 | --- | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | R1  | Static export ile OG image ya da Turbopack + MDX plugin'leri beklendiği gibi çalışmayabilir | Faz 0 Adım 5-6'da test. B planı: `@opennextjs/cloudflare`, o da olmazsa Vercel Hobby.           |
-| R2  | Domain sonradan alınırsa paylaşılmış workers.dev linkleri için 301 gerekir                  | **Karar noktası:** ilk LinkedIn paylaşımından önce domain almak (~10 $/yıl).                    |
+| R2  | Domain sonradan alınırsa paylaşılmış pages.dev linkleri için 301 gerekir                  | **Karar noktası:** ilk LinkedIn paylaşımından önce domain almak (~10 $/yıl).                    |
 | R3  | Okur kitlesi işverenler ve geliştiriciler, YKS öğrencileri değil                            | Ders Çınarı'na beklenen kazanç kullanıcı trafiği değil güven ve backlink. Linklere UTM eklenir. |
 | R4  | İçerik darboğazı: blog boş kalabilir                                                        | İçerik kodla paralel ilerler, yayın kuralı geçerli.                                             |
 | R5  | Tasarımda kaybolmak                                                                         | Tasarıma 1 blok ayrıldı, her şey token'larla yönetiliyor.                                       |

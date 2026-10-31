@@ -2,7 +2,7 @@
 
 # kisisel-site
 
-Yusuf Gürkan'ın kişisel portfolyo + blog sitesi. Türkçe öncelikli (İngilizce ileride `/en` altında), tamamen statik, Cloudflare Workers'ta yayınlanacak. Yol haritası ve kararlar: `PLAN.md`.
+Yusuf Gürkan'ın kişisel portfolyo + blog sitesi. Türkçe öncelikli (İngilizce ileride `/en` altında), tamamen statik, Cloudflare Pages'te yayınlanacak (`yusufgurkan.pages.dev`, ileride `yusufgurkan.com`). Yol haritası ve kararlar: `PLAN.md`.
 
 ## Çalışma şekli (en önemli kural)
 Yusuf bu projeyi yaparken öğreniyor.
@@ -21,7 +21,8 @@ Yusuf bu projeyi yaparken öğreniyor.
 - Tailwind CSS v4: `next.config.ts` içinde `@tailwindcss/turbopack` loader'ı ile yükleniyor, PostCSS config yok. Yanında `@tailwindcss/typography`.
 - MDX: `@next/mdx` + `remark-frontmatter` · Frontmatter: `gray-matter` + `zod` · Kod renklendirme: `rehype-pretty-code`
 - Dark mode: `next-themes`
-- Hosting: Cloudflare Workers static assets (`out/` klasörü)
+- Hosting: Cloudflare Pages, GitHub entegrasyonu (build: `npm run build`, çıktı: `out/`). Wrangler kullanılmıyor. Kökte `404.html` olduğu için Pages SPA moduna girmiyor, olmayan adresler gerçek 404 dönüyor.
+- Ders Çınarı Next.js değil, Vite + React (Cloudflare Pages'te). İki projeyi karıştırma.
 - Cache Components ve React Compiler bilinçli olarak **kapalı**.
 - Listede olup henüz kurulmamış paketler, ilgili adıma gelince kurulur.
 
