@@ -32,7 +32,7 @@ Yaşayan yol haritası. Her adım bitince işaretlenir. Çalışma birimi: 1 blo
 - [x] 3. GitHub repo (public) + ilk push
 - [x] 4. `output: 'export'` + ilk `npm run build` → `out/`
 - [x] 5. Tek bir MDX sayfası (`@next/mdx`)
-- [ ] 6. OG image + Türkçe glif testi ("Çınar Şükrü Ğİı")
+- [x] 6. OG image + Türkçe glif testi ("Çınar Şükrü Ğİı"). Varsayılan font Geist Türkçe harfleri içeriyor ama sadece Regular. R1 kapandı.
 - [ ] 7. Cloudflare Workers'a ilk deploy (workers.dev)
 
 ## Faz 1: MVP (≈ 5 kod bloğu + paralel içerik, 4-6 hafta sonu)
@@ -85,3 +85,4 @@ Yaşayan yol haritası. Her adım bitince işaretlenir. Çalışma birimi: 1 blo
 | R5  | Tasarımda kaybolmak                                                                         | Tasarıma 1 blok ayrıldı, her şey token'larla yönetiliyor.                                       |
 | R6  | Türkçe karakter hataları                                                                    | `latin-ext` subset'i, OG glif testi, ASCII slug regex'i, `tr-TR` locale.                        |
 | R7  | Kişisel verinin ifşası                                                                      | CV'nin web sürümünde telefon ve adres yok.                                                      |
+| R8  | OG görseli `out/opengraph-image` olarak uzantısız üretiliyor, Cloudflare yanlış Content-Type gönderebilir | Adım 7'de `curl -I` ile ölç. Sorun varsa `_headers` dosyası ya da `og.png` route handler. |

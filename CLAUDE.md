@@ -10,6 +10,9 @@ Yusuf bu projeyi yaparken öğreniyor.
 - Her adımda sırayla anlat: ne yapacağız, neden yapıyoruz (mülakatta anlatılabilecek kısa gerekçe), nasıl doğrulayacağız.
 - Terminal komutlarını (`npm install`, `git`, `wrangler` vb.) Yusuf çalıştırır. Komutu ver, açıkla, çıktısını iste.
 - Dosya oluşturmadan veya değiştirmeden önce sor. Yeni bağımlılık eklemeden önce de sor ve nedenini yaz.
+- **İstisna:** `PLAN.md` ve `CLAUDE.md`'yi Claude kendisi güncel tutar (tamamlanan adımlar, yeni riskler, doğrulanan kurallar). Ne değiştiğini Yusuf'a söylemesi yeterli.
+- Dosya konumlarını anlatırken klasör ağacı çiz. Yazıyla tarif etmek yanlış anlaşılabiliyor.
+- Commit bir adımın tüm parçaları bitince atılır.
 - Blog yazılarının ve vaka çalışmasının metnini yazma ya da yeniden yazma, yazarları Yusuf. İstenirse yazım hatası öner.
 - Cevaplar Türkçe olsun, teknik terimler İngilizce kalabilir. Direkt ol, gereksiz giriş yapma.
 
@@ -35,6 +38,9 @@ Yusuf bu projeyi yaparken öğreniyor.
 - Şunlar **kullanılamaz:** `cookies()`, `headers()`, `proxy` (eski adıyla middleware), ISR, Server Actions, Draft Mode, intercepting routes, `next.config`'deki `rewrites` / `redirects` / `headers`, varsayılan image loader (bu yüzden `images.unoptimized: true`).
 - Dinamik route'larda `generateStaticParams` zorunlu. `dynamicParams` açık olamaz.
 - Route handler'lar sadece `GET` olabilir ve `export const dynamic = 'force-static'` içermeli.
+- `opengraph-image.tsx` da bir route handler sayılır, `export const dynamic = 'force-static'` şart (doğrulandı). `sitemap.ts` ve `robots.ts` için Blok 4'te kontrol edilecek.
+- Dinamik segmentteki (`[slug]`) `opengraph-image.tsx`, aynı klasördeki `page.tsx`'in `generateStaticParams`'ını kullanamıyor, kendi fonksiyonu olmalı (doğrulandı). İkisi de slug listesini aynı yerden almalı (`lib/content.ts`).
+- OG görsellerinde Satori CSS değişkenlerini okuyamadığı için hex renk kullanmak, "ham renk yok" kuralının tek istisnası. Bu renkler `lib/og.tsx`'te toplanır.
 
 ## Klasör yapısı
 - `app/`: rotalar
