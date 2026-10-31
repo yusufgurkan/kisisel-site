@@ -31,7 +31,7 @@ Yaşayan yol haritası. Her adım bitince işaretlenir. Çalışma birimi: 1 blo
 - [x] 2. Dosya turu + CLAUDE.md / PLAN.md
 - [x] 3. GitHub repo (public) + ilk push
 - [x] 4. `output: 'export'` + ilk `npm run build` → `out/`
-- [ ] 5. Tek bir MDX sayfası (`@next/mdx`)
+- [x] 5. Tek bir MDX sayfası (`@next/mdx`)
 - [ ] 6. OG image + Türkçe glif testi ("Çınar Şükrü Ğİı")
 - [ ] 7. Cloudflare Workers'a ilk deploy (workers.dev)
 
