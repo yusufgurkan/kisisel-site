@@ -33,7 +33,7 @@ Yaşayan yol haritası. Her adım bitince işaretlenir. Çalışma birimi: 1 blo
 - [x] 4. `output: 'export'` + ilk `npm run build` → `out/`
 - [x] 5. Tek bir MDX sayfası (`@next/mdx`)
 - [x] 6. OG image + Türkçe glif testi ("Çınar Şükrü Ğİı"). Varsayılan font Geist Türkçe harfleri içeriyor ama sadece Regular. R1 kapandı.
-- [ ] 7. Vercel'e ilk deploy (`yusufgurkan.vercel.app`) + R8 ölçümü. (Cloudflare Pages'e deploy başarılıydı ama pages.dev TR'de engelli, bkz. R9.)
+- [x] 7. Vercel'e ilk deploy (`yusufgurkan.vercel.app`) + R8 ölçümü + push ile otomatik deploy doğrulandı. (Cloudflare Pages'e deploy başarılıydı ama pages.dev TR'de engelli, bkz. R9.)
 
 ## Faz 1: MVP (≈ 5 kod bloğu + paralel içerik, 4-6 hafta sonu)
 
