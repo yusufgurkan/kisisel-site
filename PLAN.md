@@ -20,10 +20,10 @@ Yaşayan yol haritası. Her adım bitince işaretlenir. Çalışma birimi: 1 blo
 | Stil             | Tailwind v4 + typography + CSS token'ları | Tasarım değişince sadece token'lar değişir.                                                                                                                            |
 | UI               | Kendi 8-10 küçük bileşenim                | UI kit bu ölçekte bağımlılık ve başka birinin görsel kimliğini getirir. Her satırı açıklayabilirim.                                                                    |
 | Cache Components | Kapalı                                    | Sitede dinamik içerik yok, gereksiz karmaşıklık.                                                                                                                       |
-| Hosting          | Cloudflare Pages (Git entegrasyonu)       | Statik site için en sade yol, Ders Çınarı'yla aynı platform ve `_headers` deneyimi. Geçici link temiz: `yusufgurkan.pages.dev` (Workers'ta `yusufgurkan.gurkantechnology.workers.dev` olurdu). Cloudflare'in yeni yatırımları Workers'ta, ama statik sitede fark yok ve çıktı (`out/`) taşınabilir. Wrangler gerekmiyor. |
+| Hosting          | Vercel Hobby (Git entegrasyonu)           | Önce Cloudflare Pages seçildi ve deploy başarılı oldu, ama ölçümde `*.pages.dev` Türkiye'de erişilemedi (kaçak yayın engeli, bkz. R9). Kendi domain (~550 TL/yıl) şu an bütçeye uygun değil. `*.vercel.app` erişilebilir, ücretsiz, ticari olmayan kişisel site Hobby'ye uygun, Next.js'in kendi platformu. Çıktı static export olduğu için ileride her yere taşınabilir. |
 | Analitik         | Cloudflare Web Analytics                  | Ücretsiz ve çerezsiz, KVKK çerez banner'ı gerekmiyor.                                                                                                                  |
 | Yorum / form     | Yok                                       | Spam, moderasyon ve KVKK yükü. Yerine e-posta ve LinkedIn.                                                                                                             |
-| Alan adı         | Şimdilik `yusufgurkan.pages.dev`, ileride `yusufgurkan.com` (blog `/blog` altında, alt alan adı değil) | Maliyet. URL sadece `lib/site.ts`'de durduğu için taşımak kolay.                                                                                                       |
+| Alan adı         | Şimdilik `yusufgurkan.vercel.app`, ileride `yusufgurkan.com` (blog `/blog` altında, alt alan adı değil) | Maliyet (~550 TL/yıl, gelir yokken alınmadı). URL sadece `lib/site.ts`'de durduğu için taşımak kolay. |
 
 ## Faz 0: Hazırlık ve risk testi (1-2 blok)
 
@@ -33,14 +33,14 @@ Yaşayan yol haritası. Her adım bitince işaretlenir. Çalışma birimi: 1 blo
 - [x] 4. `output: 'export'` + ilk `npm run build` → `out/`
 - [x] 5. Tek bir MDX sayfası (`@next/mdx`)
 - [x] 6. OG image + Türkçe glif testi ("Çınar Şükrü Ğİı"). Varsayılan font Geist Türkçe harfleri içeriyor ama sadece Regular. R1 kapandı.
-- [ ] 7. Cloudflare Pages'e ilk deploy (`yusufgurkan.pages.dev`) + R8 ölçümü
+- [ ] 7. Vercel'e ilk deploy (`yusufgurkan.vercel.app`) + R8 ölçümü. (Cloudflare Pages'e deploy başarılıydı ama pages.dev TR'de engelli, bkz. R9.)
 
 ## Faz 1: MVP (≈ 5 kod bloğu + paralel içerik, 4-6 hafta sonu)
 
 - [ ] **Blok 1: Temel ve tasarım** (tasarıma 1 blok ayrıldı): renk token'ları (light/dark), fontlar (`latin-ext`), `lang="tr"`, `next-themes`, Header / Footer / Container, ana sayfa iskeleti
 - [ ] **Blok 2: Blog altyapısı:** `lib/content.ts` + zod, `mdx-components.tsx`, Callout, Figure, kod renklendirme, `/blog` ve `/blog/[slug]`
 - [ ] **Blok 3: Sayfalar:** `/projeler`, `/projeler/ders-cinari`, `/hakkimda` (+ CV PDF + `#iletisim`), 404
-- [ ] **Blok 4: SEO:** metadata, canonical, `sitemap.ts`, `robots.ts`, JSON-LD (Person, BlogPosting), OG şablonu (kök / blog / proje), analitik
+- [ ] **Blok 4: SEO:** metadata, canonical, `sitemap.ts`, `robots.ts`, JSON-LD (Person, BlogPosting), OG şablonu (kök / blog / proje, **`og.png` route handler ile, R8**), analitik (Vercel'de gizlilik dostu seçenek seçilecek)
 - [ ] **Blok 5: Kontrol ve yayın:** Lighthouse, erişilebilirlik, mobil, LinkedIn OG testi, Search Console
 - [ ] **İçerik (kodla paralel, Yusuf yazar):**
   - [ ] Ders Çınarı vaka çalışması
@@ -79,10 +79,11 @@ Yaşayan yol haritası. Her adım bitince işaretlenir. Çalışma birimi: 1 blo
 | #   | Risk                                                                                        | Önlem                                                                                           |
 | --- | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | R1  | Static export ile OG image ya da Turbopack + MDX plugin'leri beklendiği gibi çalışmayabilir | Faz 0 Adım 5-6'da test. B planı: `@opennextjs/cloudflare`, o da olmazsa Vercel Hobby.           |
-| R2  | Domain sonradan alınırsa paylaşılmış pages.dev linkleri için 301 gerekir                  | **Karar noktası:** ilk LinkedIn paylaşımından önce domain almak (~10 $/yıl).                    |
+| R2  | Domain sonradan alınırsa paylaşılmış vercel.app linkleri eskir                  | Domain bütçe uygun olunca alınır. Ortak alt alan adları (pages.dev, vercel.app...) başkalarının kötüye kullanımı yüzünden her an engellenebilir. Kalıcı çözüm kendi domain. |
 | R3  | Okur kitlesi işverenler ve geliştiriciler, YKS öğrencileri değil                            | Ders Çınarı'na beklenen kazanç kullanıcı trafiği değil güven ve backlink. Linklere UTM eklenir. |
 | R4  | İçerik darboğazı: blog boş kalabilir                                                        | İçerik kodla paralel ilerler, yayın kuralı geçerli.                                             |
 | R5  | Tasarımda kaybolmak                                                                         | Tasarıma 1 blok ayrıldı, her şey token'larla yönetiliyor.                                       |
 | R6  | Türkçe karakter hataları                                                                    | `latin-ext` subset'i, OG glif testi, ASCII slug regex'i, `tr-TR` locale.                        |
 | R7  | Kişisel verinin ifşası                                                                      | CV'nin web sürümünde telefon ve adres yok.                                                      |
-| R8  | OG görseli `out/opengraph-image` olarak uzantısız üretiliyor, Cloudflare yanlış Content-Type gönderebilir | Adım 7'de `curl -I` ile ölç. Sorun varsa `_headers` dosyası ya da `og.png` route handler. |
+| R9  | **Ölçüldü (2026-11-16):** Yusuf'un ağından `*.pages.dev` adreslerine (Ders Çınarı'nınki dahil) TCP/curl ile ulaşılamıyor, tarayıcı (muhtemelen HTTP/3) açabiliyor. `derscinari.com` sorunsuz. pages.dev linki paylaşılırsa bazı ziyaretçiler siteyi açamayabilir. Aynı ağdan `*.vercel.app`, `*.github.io`, `*.netlify.app` ve `derscinari.com` erişilebilir. | Hosting Vercel'e alındı. vercel.app de engellenirse: domain ya da netlify/github.io. |
+| R8  | **Ölçüldü (2026-11-16), sorun gerçek:** Vercel uzantısız `opengraph-image` dosyalarını `Content-Type: application/octet-stream` ile sunuyor. LinkedIn/Facebook görseli reddedebilir. | **Karar:** Blok 4'te `opengraph-image.tsx` yerine `og.png/route.tsx` route handler'ları (çıktı `out/og.png`, uzantılı, her sunucuda doğru tür). `og:image` `generateMetadata` ile elle yazılır. `vercel.json` ile çözülmedi çünkü platforma bağlı kalırdı. |

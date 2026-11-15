@@ -2,7 +2,7 @@
 
 # kisisel-site
 
-Yusuf Gürkan'ın kişisel portfolyo + blog sitesi. Türkçe öncelikli (İngilizce ileride `/en` altında), tamamen statik, Cloudflare Pages'te yayınlanacak (`yusufgurkan.pages.dev`, ileride `yusufgurkan.com`). Yol haritası ve kararlar: `PLAN.md`.
+Yusuf Gürkan'ın kişisel portfolyo + blog sitesi. Türkçe öncelikli (İngilizce ileride `/en` altında), tamamen statik, Vercel'de yayınlanacak (`yusufgurkan.vercel.app`, ileride `yusufgurkan.com`). Yol haritası ve kararlar: `PLAN.md`.
 
 ## Çalışma şekli (en önemli kural)
 Yusuf bu projeyi yaparken öğreniyor.
@@ -21,8 +21,8 @@ Yusuf bu projeyi yaparken öğreniyor.
 - Tailwind CSS v4: `next.config.ts` içinde `@tailwindcss/turbopack` loader'ı ile yükleniyor, PostCSS config yok. Yanında `@tailwindcss/typography`.
 - MDX: `@next/mdx` + `remark-frontmatter` · Frontmatter: `gray-matter` + `zod` · Kod renklendirme: `rehype-pretty-code`
 - Dark mode: `next-themes`
-- Hosting: Cloudflare Pages, GitHub entegrasyonu (build: `npm run build`, çıktı: `out/`). Wrangler kullanılmıyor. Kökte `404.html` olduğu için Pages SPA moduna girmiyor, olmayan adresler gerçek 404 dönüyor.
-- Ders Çınarı Next.js değil, Vite + React (Cloudflare Pages'te). İki projeyi karıştırma.
+- Hosting: Vercel Hobby, GitHub entegrasyonu (static export, çıktı: `out/`). Cloudflare Pages denendi ama `*.pages.dev` Türkiye'de engelli (PLAN.md R9). Kod platformdan bağımsız kalsın, Vercel'e özel özellik kullanma.
+- Ders Çınarı Next.js değil, Vite + React (Cloudflare Pages'te, kendi domain'iyle). İki projeyi karıştırma.
 - Cache Components ve React Compiler bilinçli olarak **kapalı**.
 - Listede olup henüz kurulmamış paketler, ilgili adıma gelince kurulur.
 
@@ -39,6 +39,7 @@ Yusuf bu projeyi yaparken öğreniyor.
 - Şunlar **kullanılamaz:** `cookies()`, `headers()`, `proxy` (eski adıyla middleware), ISR, Server Actions, Draft Mode, intercepting routes, `next.config`'deki `rewrites` / `redirects` / `headers`, varsayılan image loader (bu yüzden `images.unoptimized: true`).
 - Dinamik route'larda `generateStaticParams` zorunlu. `dynamicParams` açık olamaz.
 - Route handler'lar sadece `GET` olabilir ve `export const dynamic = 'force-static'` içermeli.
+- ⚠️ `opengraph-image.tsx` uzantısız dosya üretiyor ve Vercel bunu `application/octet-stream` olarak sunuyor (ölçüldü). Blok 4'ten itibaren OG görselleri `og.png/route.tsx` ile üretilir (bkz. PLAN.md R8). `.html`'li adresler Vercel'de 404 döner, link verirken hep uzantısız adres kullan.
 - `opengraph-image.tsx` da bir route handler sayılır, `export const dynamic = 'force-static'` şart (doğrulandı). `sitemap.ts` ve `robots.ts` için Blok 4'te kontrol edilecek.
 - Dinamik segmentteki (`[slug]`) `opengraph-image.tsx`, aynı klasördeki `page.tsx`'in `generateStaticParams`'ını kullanamıyor, kendi fonksiyonu olmalı (doğrulandı). İkisi de slug listesini aynı yerden almalı (`lib/content.ts`).
 - OG görsellerinde Satori CSS değişkenlerini okuyamadığı için hex renk kullanmak, "ham renk yok" kuralının tek istisnası. Bu renkler `lib/og.tsx`'te toplanır.
