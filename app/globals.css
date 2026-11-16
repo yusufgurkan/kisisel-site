@@ -1,22 +1,40 @@
 @import "tailwindcss";
 
+/* Renk token'ları: bileşenlerde ham renk değil, bu isimler kullanılır. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-jetbrains-mono);
+  --background: #fafaf7;
+  --surface: #ffffff;
+  --foreground: #1c1f1d;
+  --muted: #5b635e;
+  --border: #e3e7e4;
+  --accent: #15803d;
+  --accent-soft: #ecf7ef;
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #0f1411;
+    --surface: #161d18;
+    --foreground: #e6eae7;
+    --muted: #9aa59e;
+    --border: #26302a;
+    --accent: #5fd08a;
+    --accent-soft: #14261b;
+    color-scheme: dark;
   }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
 body {
