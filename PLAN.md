@@ -38,6 +38,10 @@ Yaşayan yol haritası. Her adım bitince işaretlenir. Çalışma birimi: 1 blo
 ## Faz 1: MVP (≈ 5 kod bloğu + paralel içerik, 4-6 hafta sonu)
 
 - [ ] **Blok 1: Temel ve tasarım** (tasarıma 1 blok ayrıldı): renk token'ları (light/dark), fontlar (`latin-ext`), `lang="tr"`, `next-themes`, Header / Footer / Container, ana sayfa iskeleti
+  - [x] Renk token'ları (light/dark), fontlar (`latin-ext`), `lang="tr"`
+  - [x] `next-themes` + `ThemeProvider`, dark mode `.dark` sınıfına bağlı (Next 16.5.0'a yükseltildi: 16.4.x güvenlik açığı)
+  - [ ] `ThemeToggle`, `Container`, `Header`, `Footer`, ana sayfa iskeleti
+  - Not: `npm audit` dev bağımlılıklarında (`cross-spawn`, `minimatch`) açık gösteriyor, siteye giden çıktıyı etkilemiyor. Ayrı adımda bakılacak.
 - [ ] **Blok 2: Blog altyapısı:** `lib/content.ts` + zod, `mdx-components.tsx`, Callout, Figure, kod renklendirme, `/blog` ve `/blog/[slug]`
 - [ ] **Blok 3: Sayfalar:** `/projeler`, `/projeler/ders-cinari`, `/hakkimda` (+ CV PDF + `#iletisim`), 404
 - [ ] **Blok 4: SEO:** metadata, canonical, `sitemap.ts`, `robots.ts`, JSON-LD (Person, BlogPosting), OG şablonu (kök / blog / proje, **`og.png` route handler ile, R8**), analitik (Vercel'de gizlilik dostu seçenek seçilecek)
