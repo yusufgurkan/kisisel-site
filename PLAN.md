@@ -40,7 +40,10 @@ Yaşayan yol haritası. Her adım bitince işaretlenir. Çalışma birimi: 1 blo
 - [ ] **Blok 1: Temel ve tasarım** (tasarıma 1 blok ayrıldı): renk token'ları (light/dark), fontlar (`latin-ext`), `lang="tr"`, `next-themes`, Header / Footer / Container, ana sayfa iskeleti
   - [x] Renk token'ları (light/dark), fontlar (`latin-ext`), `lang="tr"`
   - [x] `next-themes` + `ThemeProvider`, dark mode `.dark` sınıfına bağlı (Next 16.5.0'a yükseltildi: 16.4.x güvenlik açığı)
-  - [ ] `ThemeToggle`, `Container`, `Header`, `Footer`, ana sayfa iskeleti
+  - [x] `Container`, `ThemeToggle`, `Header` + `lib/site.ts`
+  - [x] `Footer` (GitHub, LinkedIn; e-posta sonra eklenecek)
+  - [ ] Ana sayfa iskeleti
+  - Not: Header'daki "Blog" linki `/blog` listesi (Blok 2) gelene kadar 404 verir.
   - Not: `npm audit` dev bağımlılıklarında (`cross-spawn`, `minimatch`) açık gösteriyor, siteye giden çıktıyı etkilemiyor. Ayrı adımda bakılacak.
 - [ ] **Blok 2: Blog altyapısı:** `lib/content.ts` + zod, `mdx-components.tsx`, Callout, Figure, kod renklendirme, `/blog` ve `/blog/[slug]`
 - [ ] **Blok 3: Sayfalar:** `/projeler`, `/projeler/ders-cinari`, `/hakkimda` (+ CV PDF + `#iletisim`), 404
