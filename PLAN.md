@@ -25,6 +25,24 @@ Yaşayan yol haritası. Her adım bitince işaretlenir. Çalışma birimi: 1 blo
 | Yorum / form     | Yok                                       | Spam, moderasyon ve KVKK yükü. Yerine e-posta ve LinkedIn.                                                                                                             |
 | Alan adı         | Şimdilik `yusufgurkan.vercel.app`, ileride `yusufgurkan.com` (blog `/blog` altında, alt alan adı değil) | Maliyet (~550 TL/yıl, gelir yokken alınmadı). URL sadece `lib/site.ts`'de durduğu için taşımak kolay. |
 
+## Kaldığımız yer (2026-12-03)
+
+**Biten:** Faz 0 ve Faz 1 / Blok 1 (temel ve tasarım): renk token'ları, fontlar, `next-themes` ile dark mode, `Container`, `Header`, `Footer`, `ThemeToggle`, `Card`, ana sayfa. Next.js 16.5.0'a yükseltildi (güvenlik).
+
+**Sıradaki: Blok 2, Blog altyapısı.** Adımlar:
+1. `npm install gray-matter zod` (Yusuf çalıştırır), `lib/content.ts` + zod şeması
+2. `/blog` liste sayfası (Header'daki "Blog" linki şu an 404, burada çözülür)
+3. `/blog/[slug]`'ı şemaya bağla (başlık, tarih, açıklama frontmatter'dan)
+4. `mdx-components.tsx` + `prose` (typography) stilleri
+5. `rehype-pretty-code` ile kod renklendirme (yeni bağımlılık)
+6. `Callout` ve `Figure` bileşenleri
+
+**Bekleyen küçük işler:**
+- E-posta adresi Footer'a (`lib/site.ts` → `social`) eklenecek, adres kararı Yusuf'ta
+- Ana sayfa giriş metni LinkedIn'den alındı, Yusuf kendi cümleleriyle düzenleyecek
+- `npm audit`: dev bağımlılıklarında (`cross-spawn`, `minimatch`) açık var, siteyi etkilemiyor, ayrı adımda bakılacak
+- `metadataBase` uyarısı Blok 4'te (SEO) çözülecek
+
 ## Faz 0: Hazırlık ve risk testi (1-2 blok)
 
 - [x] 1. Next.js kurulumu (16.4.3, Cache Components kapalı, AGENTS.md)
