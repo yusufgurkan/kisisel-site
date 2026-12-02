@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Tailwind'in dark: varyantı, sistem ayarı yerine .dark sınıfına bağlanır. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Renk token'ları: bileşenlerde ham renk değil, bu isimler kullanılır. */
 :root {
   --background: #fafaf7;
@@ -12,17 +15,16 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0f1411;
-    --surface: #161d18;
-    --foreground: #e6eae7;
-    --muted: #9aa59e;
-    --border: #26302a;
-    --accent: #5fd08a;
-    --accent-soft: #14261b;
-    color-scheme: dark;
-  }
+/* next-themes, seçilen temayı <html class="dark"> olarak yazar. */
+.dark {
+  --background: #0f1411;
+  --surface: #161d18;
+  --foreground: #e6eae7;
+  --muted: #9aa59e;
+  --border: #26302a;
+  --accent: #5fd08a;
+  --accent-soft: #14261b;
+  color-scheme: dark;
 }
 
 @theme inline {
