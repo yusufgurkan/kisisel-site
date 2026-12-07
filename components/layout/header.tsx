@@ -6,7 +6,7 @@ import { ThemeToggle } from "./theme-toggle";
 export function Header() {
   return (
     <header className="border-b border-border">
-      <Container className="flex h-16 items-center justify-between">
+      <Container className="flex min-h-16 flex-wrap items-center justify-between gap-3 py-3">
         <Link
           href="/"
           className="font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"

@@ -25,23 +25,44 @@ Yaşayan yol haritası. Her adım bitince işaretlenir. Çalışma birimi: 1 blo
 | Yorum / form     | Yok                                       | Spam, moderasyon ve KVKK yükü. Yerine e-posta ve LinkedIn.                                                                                                             |
 | Alan adı         | Şimdilik `yusufgurkan.vercel.app`, ileride `yusufgurkan.com` (blog `/blog` altında, alt alan adı değil) | Maliyet (~550 TL/yıl, gelir yokken alınmadı). URL sadece `lib/site.ts`'de durduğu için taşımak kolay. |
 
-## Kaldığımız yer (2026-12-03)
+## Kaldığımız yer (2026-12-07)
 
-**Biten:** Faz 0 ve Faz 1 / Blok 1 (temel ve tasarım): renk token'ları, fontlar, `next-themes` ile dark mode, `Container`, `Header`, `Footer`, `ThemeToggle`, `Card`, ana sayfa. Next.js 16.5.0'a yükseltildi (güvenlik).
+**Biten:** Faz 0, Faz 1 / Blok 1 (temel ve tasarım), Blok 2 (blog altyapısı) ve Blok 4'ün SEO altyapısı. Blok 3'te sayfalar hazır, içerik ve iletişim bilgileri bekliyor. Blok 5'in yerel kontrolleri yapıldı, son içerik ve canlı yayın kontrolleri bekliyor.
 
-**Sıradaki: Blok 2, Blog altyapısı.** Adımlar:
-1. `npm install gray-matter zod` (Yusuf çalıştırır), `lib/content.ts` + zod şeması
-2. `/blog` liste sayfası (Header'daki "Blog" linki şu an 404, burada çözülür)
-3. `/blog/[slug]`'ı şemaya bağla (başlık, tarih, açıklama frontmatter'dan)
-4. `mdx-components.tsx` + `prose` (typography) stilleri
-5. `rehype-pretty-code` ile kod renklendirme (yeni bağımlılık)
-6. `Callout` ve `Figure` bileşenleri
+`/blog` yazıları yeni tarihten eskiye listeliyor. Yazı detayı ve mevcut OG görseli başlıklarını frontmatter'dan alıyor. Yeni MDX dosyalarından yazı ve OG rotaları otomatik üretiliyor. Yazı gövdesinde Typography, açık ve koyu Shiki temaları, `Callout` ve `Figure` var.
+
+`npm run lint` ve `npm run build` geçti. Geçici bir MDX dosyasıyla sıralama, statik sayfa ve OG üretimi, bileşenler, kod renklendirme ve geçersiz özetin build'i durdurması doğrulandı. Chrome'da ana menüden blog listesi ve örnek yazı açıldı.
+
+**Blok 3 devam ediyor.** `/projeler` sayfası, ana menü bağlantısı ve ana sayfadaki “Tüm projeler” bağlantısı hazır. Proje kartlarına alternatif metinli WebP görselleri eklendi. Ders Çınarı için örnek haftalık plan, Gürkan Mobilya için katalog fotoğrafı, Zırve Sanayi için uygulama simgesi kullanıldı. Ana sayfadaki Ders Çınarı kartı da aynı önizlemeyi kullanıyor.
+
+Ders Çınarı kartının başlığı `/projeler/ders-cinari` sayfasını açıyor. Yusuf sayfanın açıldığını yerel önizlemede doğruladı. Vaka metni için `content/projects/ders-cinari.mdx` bağlandı. Geçici bir MDX başlığıyla içerik gösterimi ve yerel HTTP üzerinden bağlantılar doğrulandı.
+
+Ders Çınarı detayına örnek verili haftalık plan ve mobil ders kartları ekranları eklendi. `npm run lint` ve `npm run build` geçti. İki görselin dosyası, boyutları ve alternatif metinleri statik çıktıda doğrulandı. Vaka metni Yusuf'tan bekleniyor.
+
+`/hakkimda` ve özel 404 sayfası eklendi. Hakkımda sayfasında mevcut eğitim, staj ve teknoloji bilgileri kullanıldı. CV bağlantısı, `#iletisim` bölümü ve Footer e-posta bağlantısı `lib/site.ts` üzerinden hazır. Bağlantılar CV PDF'i ve yayımlanacak adres girilince görünür. Yerel HTTP kontrolü Hakkımda sayfasını, 404 durum kodunu, ana sayfaya dönüşü ve bağlantıların iki durumunu doğruladı. `npm run lint` ve `npm run build` geçti.
+
+**SEO altyapısı hazır.** Sayfa metadata ve canonical adresleri, `sitemap.xml`, `robots.txt`, Person ve BlogPosting JSON-LD ile sayfaya özel `og.png` rotaları eklendi. `metadataBase` site adresine bağlandı. Örnek yazı `noindex`; doğrudan adresinden açılır, ana sayfada, blog listesinde ve sitemap'te görünmez. Ana sayfadaki “Son yazılar” alanı en yeni üç dizine açık yazıyı otomatik gösterir. Cloudflare Web Analytics, yayın ortamında token verilirse etkinleşir.
+
+Ana içeriğe klavyeyle atlama bağlantısı eklendi. Chrome'da proje kartlarının masaüstü ve 400 px mobil yerleşimi, açık ve koyu tema, klavyeyle atlama ve vaka görselleri kontrol edildi. Tasarım token'larındaki metin ve zemin eşleşmeleri en az 4,57:1 kontrast verdi.
+
+Mobil ölçümde Projeler ve Ders Çınarı detayının ilk görselleri sayfanın en büyük görünür öğesiydi. Bu görseller öncelikli yükleniyor. Vaka ekranlarının WebP sürümleri toplam 347 KB yerine 118 KB. Lint ve statik build yeniden geçti. Yerel HTTP kontrolünde görseller, 404 sayfası ve Windows statik önizlemesindeki ön yükleme istekleri doğrulandı.
+
+Geliştirme zincirinde `cross-spawn` 7.1.2, `typescript-eslint` 8.75.0 ve onun `minimatch` sürümü 11.0.11'e güncellendi. Tailwind Typography'nin sabitlediği `postcss-selector-parser` için 6.1.5 override'ı eklendi. Çevrimiçi `npm audit` 1 kritik ve 9 orta seviye kayıttan 0'a indi. Lint, statik build ve örnek yazının keşfedilebilir sayfalardan çıkarıldığına ilişkin çıktı kontrolleri geçti.
+
+Altyapı sürümü Blok 2, 3 ve 4 çalışmalarını kapsıyor. Yusuf, CV ve yazılar gelmeden önce testleri geçen altyapı sürümünün `main` üzerinden dağıtılmasını istedi. Portfolyo, vaka ve iki yazı hazır olduğunda paylaşılacak.
+
+### Sıradaki işler
+
+1. **İçerik.** Yusuf'un Ders Çınarı vaka metnini ve iki blog yazısını ekle. Ana sayfa girişini Yusuf'un kendi metniyle güncelle.
+2. **CV ve iletişim.** Yusuf'un telefon ve adres içermeyen CV PDF'ini ve yayımlanacak e-postasını ekle. PDF ve e-posta bağlantılarını tarayıcıda aç.
+3. **Son yerel kontrol.** İçerik geldikten sonra lint, build ve mobil Lighthouse çalıştır. Yayına girecek yazıların listede ve sitemap'te yer aldığını, klavye odağını ve mobil görünümü doğrula.
+4. **Son yayın kontrolü.** İçerik değişikliklerini commit et ve Vercel dağıtımını doğrula. Canlıda LinkedIn paylaşım görselleri, Rich Results Test, sitemap ve Search Console kontrollerini yap.
+
+Kodlama ve kontroller Codex'te. Proje bilgilerini, vaka çalışması metnini, CV PDF'ini ve yayımlanacak e-posta adresini Yusuf sağlar.
 
 **Bekleyen küçük işler:**
-- E-posta adresi Footer'a (`lib/site.ts` → `social`) eklenecek, adres kararı Yusuf'ta
+- Yayımlanacak e-posta adresi `lib/site.ts` içindeki `profileLinks.emailHref` alanına eklenecek, adres kararı Yusuf'ta
 - Ana sayfa giriş metni LinkedIn'den alındı, Yusuf kendi cümleleriyle düzenleyecek
-- `npm audit`: dev bağımlılıklarında (`cross-spawn`, `minimatch`) açık var, siteyi etkilemiyor, ayrı adımda bakılacak
-- `metadataBase` uyarısı Blok 4'te (SEO) çözülecek
 
 ## Faz 0: Hazırlık ve risk testi (1-2 blok)
 
@@ -61,11 +82,12 @@ Yaşayan yol haritası. Her adım bitince işaretlenir. Çalışma birimi: 1 blo
   - [x] `Container`, `ThemeToggle`, `Header` + `lib/site.ts`
   - [x] `Footer` (GitHub, LinkedIn; e-posta sonra eklenecek)
   - [x] Ana sayfa iskeleti (`Card` bileşeni, Ders Çınarı kartı; giriş metni LinkedIn'den, Yusuf sonra kendi cümleleriyle düzenleyecek)
-  - Not: Header'daki "Blog" linki `/blog` listesi (Blok 2) gelene kadar 404 verir.
-  - Not: `npm audit` dev bağımlılıklarında (`cross-spawn`, `minimatch`) açık gösteriyor, siteye giden çıktıyı etkilemiyor. Ayrı adımda bakılacak.
-- [ ] **Blok 2: Blog altyapısı:** `lib/content.ts` + zod, `mdx-components.tsx`, Callout, Figure, kod renklendirme, `/blog` ve `/blog/[slug]`
-- [ ] **Blok 3: Sayfalar:** `/projeler`, `/projeler/ders-cinari`, `/hakkimda` (+ CV PDF + `#iletisim`), 404
-- [ ] **Blok 4: SEO:** metadata, canonical, `sitemap.ts`, `robots.ts`, JSON-LD (Person, BlogPosting), OG şablonu (kök / blog / proje, **`og.png` route handler ile, R8**), analitik (Vercel'de gizlilik dostu seçenek seçilecek)
+- [x] **Blok 2: Blog altyapısı:** `lib/content.ts` + zod, `mdx-components.tsx`, Callout, Figure, kod renklendirme, `/blog` ve `/blog/[slug]`
+- [ ] **Blok 3: Sayfalar ve profil**
+  - [x] `/projeler`, Ders Çınarı vaka sayfası, `/hakkimda`, 404 ve üç proje kartının görselleri
+  - [ ] Vaka metni, ana sayfa giriş metni, CV PDF ve yayımlanacak e-posta
+- [x] **Blok 4: SEO altyapısı:** metadata, canonical, `sitemap.ts`, `robots.ts`, JSON-LD (Person, BlogPosting), OG şablonu (`og.png` route handler ile, R8)
+  - [ ] Analitiği etkinleştirme kararı ve gerekirse Vercel'de Cloudflare token'ı
 - [ ] **Blok 5: Kontrol ve yayın:** Lighthouse, erişilebilirlik, mobil, LinkedIn OG testi, Search Console
 - [ ] **İçerik (kodla paralel, Yusuf yazar):**
   - [ ] Ders Çınarı vaka çalışması
@@ -90,14 +112,18 @@ Yaşayan yol haritası. Her adım bitince işaretlenir. Çalışma birimi: 1 blo
 
 ## Yayın öncesi kontrol listesi (Blok 5)
 
-- [ ] Her sayfada benzersiz title, 160 karakteri aşmayan description ve canonical
-- [ ] `sitemap.xml` ve `robots.txt` erişilebilir, Search Console'a sitemap gönderildi
+- [x] Mevcut altı içerik sayfasında benzersiz title, 160 karakteri aşmayan description ve doğru canonical adresi
+- [x] Yerel statik önizlemede `sitemap.xml` ve `robots.txt` erişilebilir, örnek yazı sitemap dışında
+- [x] Örnek yazı ana sayfa ve blog listesi dışında, doğrudan önizleme rotası çalışıyor
+- [x] Geliştirme bağımlılıklarında çevrimiçi `npm audit` 0 bulgu
+- [ ] Canlı sitede `sitemap.xml` ve `robots.txt` kontrolü, Search Console'a sitemap gönderimi
 - [ ] JSON-LD Rich Results Test'ten geçiyor
 - [ ] OG görselleri LinkedIn Post Inspector'da doğru görünüyor, Türkçe karakterler bozuk değil
-- [ ] Lighthouse mobil: 4 kategoride ≥ 95
+- [x] Yerel statik çıktıda mobil Lighthouse: ana sayfa 100, Projeler 99, Ders Çınarı detayı 97 performans puanı. Üç sayfada erişilebilirlik, en iyi uygulamalar ve SEO 100.
+- [ ] Son içerik ve yayın ortamıyla mobil Lighthouse kontrolünü tekrarla.
 - [ ] Klavyeyle tam gezinme, görünür focus, skip link
-- [ ] Light ve dark modda AA kontrast (özellikle yeşil linkler)
-- [ ] Tüm görsellerde `alt` var, sayfa başına tek `h1`
+- [x] Açık ve koyu tema tasarım token'larında metin ve zemin eşleşmeleri en az 4,57:1
+- [x] Mevcut altı içerik sayfasında görsellerde `alt`, sayfa başına tek `h1`
 
 ## Riskler ve karar noktaları
 

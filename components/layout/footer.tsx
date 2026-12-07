@@ -10,7 +10,7 @@ export function Footer() {
         <p>
           © {year} {site.name}
         </p>
-        <ul className="flex items-center gap-4">
+        <ul className="flex flex-wrap items-center gap-x-4 gap-y-2">
           {site.social.map((item) => (
             <li key={item.href}>
               <a
@@ -24,6 +24,16 @@ export function Footer() {
               </a>
             </li>
           ))}
+          {site.profileLinks.emailHref && (
+            <li>
+              <a
+                href={site.profileLinks.emailHref}
+                className="hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                E-posta
+              </a>
+            </li>
+          )}
         </ul>
       </Container>
     </footer>

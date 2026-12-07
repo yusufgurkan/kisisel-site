@@ -19,6 +19,16 @@ const nextConfig: NextConfig = {
 const withMDX = createMDX({
   options: {
     remarkPlugins: ["remark-frontmatter"],
+    rehypePlugins: [
+      [
+        "rehype-pretty-code",
+        {
+          theme: { light: "github-light", dark: "github-dark" },
+          keepBackground: false,
+          bypassInlineCode: true,
+        },
+      ],
+    ],
   },
 });
 

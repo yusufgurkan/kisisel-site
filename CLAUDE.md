@@ -6,10 +6,11 @@ Yusuf Gürkan'ın kişisel portfolyo + blog sitesi. Türkçe öncelikli (İngili
 
 ## Çalışma şekli (en önemli kural)
 Yusuf bu projeyi yaparken öğreniyor.
-- Bir fazın veya bloğun kodunu tek seferde yazma. İşi küçük adımlara böl. Bir adım bitip onaylanmadan sonrakine geçme.
-- Her adımda sırayla anlat: ne yapacağız, neden yapıyoruz (mülakatta anlatılabilecek kısa gerekçe), nasıl doğrulayacağız.
+- **Kod'u Yusuf yazar, Claude akıl hocasıdır (2026-12-04).** Claude kodu kendisi yazmaz: mantığı anlatır, Yusuf yazar. Hata varsa Claude düzeltir. Yusuf zorlanırsa Claude kod gösterip örnekle öğretir. Yusuf "sen yap" diye açıkça pasladığında Claude yazar (yoksa her şey karışıyor).
+- **Tasarım değişikliği kuralı:** Yeni tasarım yapılırken mevcut koda `!important` ya da üstüne ekleme yapılmaz. Mevcut token'lar ve sınıflar yerinde değiştirilir, eski kod silinir. Kod çöplüğüne dönmeyecek. (Geçen sefer sadece CSS ayrışımı çok yordu.)
+- Her blokta sırayla anlat: ne yapacağız, neden (kısa gerekçe), nasıl doğrulayacağız. Bloklar arası onay şart.
 - Terminal komutlarını (`npm install`, `git`, `wrangler` vb.) Yusuf çalıştırır. Komutu ver, açıkla, çıktısını iste.
-- Dosya oluşturmadan veya değiştirmeden önce sor. Yeni bağımlılık eklemeden önce de sor ve nedenini yaz.
+- Yeni bağımlılık eklemeden önce sor ve nedenini yaz.
 - **İstisna:** `PLAN.md` ve `CLAUDE.md`'yi Claude kendisi güncel tutar (tamamlanan adımlar, yeni riskler, doğrulanan kurallar). Ne değiştiğini Yusuf'a söylemesi yeterli.
 - Dosya konumlarını anlatırken klasör ağacı çiz. Yazıyla tarif etmek yanlış anlaşılabiliyor.
 - Commit bir adımın tüm parçaları bitince atılır.
@@ -56,6 +57,9 @@ Yusuf bu projeyi yaparken öğreniyor.
 - Frontmatter, `lib/content.ts`'deki zod şemasına uymalı. Uymazsa build kırılmalı.
 - Slug = dosya adı, sadece `[a-z0-9-]` karakterleri (Türkçe karakter yok). Etiketler için de aynı kural geçerli.
 - `description` en fazla 160 karakter. Her görselde anlamlı bir `alt` olmalı.
+- Yazı başlığı frontmatter'dan `h1` olarak gelir. MDX gövdesinde `##` ile başlayın.
+- `Callout` isteğe bağlı `title` alır. `Figure` için `src`, `alt`, `width` ve `height` verin. Bileşenin içindeki metin görsel açıklaması olarak görünür.
+- Kod bloklarında `ts` gibi dil etiketi kullanın. `rehype-pretty-code` ve Shiki, açık ve koyu tema renklerini build sırasında üretir.
 - Tarihleri `Intl.DateTimeFormat('tr-TR')` ile göster.
 - Türkçe metni küçük harfe çevirirken `toLocaleLowerCase('tr')` kullan (I/ı tuzağı). Slug ve etiketler otomatik üretilmez, baştan ASCII yazılır.
 
