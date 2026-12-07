@@ -27,7 +27,7 @@ Yaşayan yol haritası. Her adım bitince işaretlenir. Çalışma birimi: 1 blo
 
 ## Kaldığımız yer (2026-12-07)
 
-**Biten:** Faz 0, Faz 1 / Blok 1 (temel ve tasarım), Blok 2 (blog altyapısı) ve Blok 4'ün SEO altyapısı. Blok 3'te sayfalar hazır, içerik ve iletişim bilgileri bekliyor. Blok 5'in yerel kontrolleri yapıldı, son içerik ve canlı yayın kontrolleri bekliyor.
+**Biten:** Faz 0, Faz 1 / Blok 1 (temel ve tasarım), Blok 2 (blog altyapısı) ve Blok 4'ün SEO altyapısı. Blok 3'te sayfalar, CV ve iletişim bağlantıları hazır. Vaka ve ana sayfa giriş metni bekliyor. Blok 5'in yerel kontrolleri yapıldı, son içerik ve canlı yayın kontrolleri bekliyor.
 
 `/blog` yazıları yeni tarihten eskiye listeliyor. Yazı detayı ve mevcut OG görseli başlıklarını frontmatter'dan alıyor. Yeni MDX dosyalarından yazı ve OG rotaları otomatik üretiliyor. Yazı gövdesinde Typography, açık ve koyu Shiki temaları, `Callout` ve `Figure` var.
 
@@ -39,7 +39,7 @@ Ders Çınarı kartının başlığı `/projeler/ders-cinari` sayfasını açıy
 
 Ders Çınarı detayına örnek verili haftalık plan ve mobil ders kartları ekranları eklendi. `npm run lint` ve `npm run build` geçti. İki görselin dosyası, boyutları ve alternatif metinleri statik çıktıda doğrulandı. Vaka metni Yusuf'tan bekleniyor.
 
-`/hakkimda` ve özel 404 sayfası eklendi. Hakkımda sayfasında mevcut eğitim, staj ve teknoloji bilgileri kullanıldı. CV bağlantısı, `#iletisim` bölümü ve Footer e-posta bağlantısı `lib/site.ts` üzerinden hazır. Bağlantılar CV PDF'i ve yayımlanacak adres girilince görünür. Yerel HTTP kontrolü Hakkımda sayfasını, 404 durum kodunu, ana sayfaya dönüşü ve bağlantıların iki durumunu doğruladı. `npm run lint` ve `npm run build` geçti.
+`/hakkimda` ve özel 404 sayfası eklendi. Hakkımda sayfasında mevcut eğitim, staj ve teknoloji bilgileri kullanıldı. Tek sayfalık kısa CV'nin portfolyo kopyası telefon ve adres alanı çıkarılarak hazırlandı. CV PDF'i ve Yusuf'un verdiği e-posta, Hakkımda sayfasına bağlandı. Footer'daki e-posta bağlantısı da etkin. PDF'deki GitHub ve LinkedIn adresleri doğrulanıp sitedeki güncel profillerle eşitlendi.
 
 **SEO altyapısı hazır.** Sayfa metadata ve canonical adresleri, `sitemap.xml`, `robots.txt`, Person ve BlogPosting JSON-LD ile sayfaya özel `og.png` rotaları eklendi. `metadataBase` site adresine bağlandı. Örnek yazı `noindex`; doğrudan adresinden açılır, ana sayfada, blog listesinde ve sitemap'te görünmez. Ana sayfadaki “Son yazılar” alanı en yeni üç dizine açık yazıyı otomatik gösterir. Cloudflare Web Analytics, yayın ortamında token verilirse etkinleşir.
 
@@ -54,14 +54,12 @@ Altyapı sürümü Blok 2, 3 ve 4 çalışmalarını kapsıyor. Yusuf, CV ve yaz
 ### Sıradaki işler
 
 1. **İçerik.** Yusuf'un Ders Çınarı vaka metnini ve iki blog yazısını ekle. Ana sayfa girişini Yusuf'un kendi metniyle güncelle.
-2. **CV ve iletişim.** Yusuf'un telefon ve adres içermeyen CV PDF'ini ve yayımlanacak e-postasını ekle. PDF ve e-posta bağlantılarını tarayıcıda aç.
-3. **Son yerel kontrol.** İçerik geldikten sonra lint, build ve mobil Lighthouse çalıştır. Yayına girecek yazıların listede ve sitemap'te yer aldığını, klavye odağını ve mobil görünümü doğrula.
-4. **Son yayın kontrolü.** İçerik değişikliklerini commit et ve Vercel dağıtımını doğrula. Canlıda LinkedIn paylaşım görselleri, Rich Results Test, sitemap ve Search Console kontrollerini yap.
+2. **Son yerel kontrol.** İçerik geldikten sonra lint, build ve mobil Lighthouse çalıştır. Yayına girecek yazıların listede ve sitemap'te yer aldığını, klavye odağını ve mobil görünümü doğrula.
+3. **Son yayın kontrolü.** İçerik değişikliklerini commit et ve Vercel dağıtımını doğrula. Canlıda LinkedIn paylaşım görselleri, Rich Results Test, sitemap ve Search Console kontrollerini yap.
 
-Kodlama ve kontroller Codex'te. Proje bilgilerini, vaka çalışması metnini, CV PDF'ini ve yayımlanacak e-posta adresini Yusuf sağlar.
+Kodlama ve kontroller Codex'te. Vaka, ana sayfa girişi ve blog metinlerini Yusuf sağlar.
 
 **Bekleyen küçük işler:**
-- Yayımlanacak e-posta adresi `lib/site.ts` içindeki `profileLinks.emailHref` alanına eklenecek, adres kararı Yusuf'ta
 - Ana sayfa giriş metni LinkedIn'den alındı, Yusuf kendi cümleleriyle düzenleyecek
 
 ## Faz 0: Hazırlık ve risk testi (1-2 blok)
@@ -80,12 +78,13 @@ Kodlama ve kontroller Codex'te. Proje bilgilerini, vaka çalışması metnini, C
   - [x] Renk token'ları (light/dark), fontlar (`latin-ext`), `lang="tr"`
   - [x] `next-themes` + `ThemeProvider`, dark mode `.dark` sınıfına bağlı (Next 16.5.0'a yükseltildi: 16.4.x güvenlik açığı)
   - [x] `Container`, `ThemeToggle`, `Header` + `lib/site.ts`
-  - [x] `Footer` (GitHub, LinkedIn; e-posta sonra eklenecek)
+  - [x] `Footer` (GitHub, LinkedIn, e-posta)
   - [x] Ana sayfa iskeleti (`Card` bileşeni, Ders Çınarı kartı; giriş metni LinkedIn'den, Yusuf sonra kendi cümleleriyle düzenleyecek)
 - [x] **Blok 2: Blog altyapısı:** `lib/content.ts` + zod, `mdx-components.tsx`, Callout, Figure, kod renklendirme, `/blog` ve `/blog/[slug]`
 - [ ] **Blok 3: Sayfalar ve profil**
   - [x] `/projeler`, Ders Çınarı vaka sayfası, `/hakkimda`, 404 ve üç proje kartının görselleri
-  - [ ] Vaka metni, ana sayfa giriş metni, CV PDF ve yayımlanacak e-posta
+  - [x] Telefon ve adres içermeyen CV PDF ve e-posta bağlantıları
+  - [ ] Vaka metni ve ana sayfa giriş metni
 - [x] **Blok 4: SEO altyapısı:** metadata, canonical, `sitemap.ts`, `robots.ts`, JSON-LD (Person, BlogPosting), OG şablonu (`og.png` route handler ile, R8)
   - [ ] Analitiği etkinleştirme kararı ve gerekirse Vercel'de Cloudflare token'ı
 - [ ] **Blok 5: Kontrol ve yayın:** Lighthouse, erişilebilirlik, mobil, LinkedIn OG testi, Search Console

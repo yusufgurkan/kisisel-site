@@ -59,7 +59,7 @@ export default function AboutPage() {
             href={profileLinks.emailHref}
             className="inline-block text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            E-posta gönder
+            {profileLinks.emailHref.slice("mailto:".length)}
           </a>
         </section>
       )}

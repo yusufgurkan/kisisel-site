@@ -1,7 +1,10 @@
 const profileLinks: {
   cvHref?: `/${string}.pdf`;
   emailHref?: `mailto:${string}`;
-} = {};
+} = {
+  cvHref: "/yusuf-gurkan-cv.pdf",
+  emailHref: "mailto:yusufgk898@gmail.com",
+};
 
 export const site = {
   name: "Yusuf Gürkan",
