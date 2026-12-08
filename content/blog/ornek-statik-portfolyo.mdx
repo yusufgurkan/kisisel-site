@@ -1,0 +1,35 @@
+---
+title: "Bir Next.js portfolyosunu statik yayımlamak"
+description: "MDX yazıları, proje sayfaları ve CV dosyası hazır HTML olarak nasıl yayımlanıyor?"
+date: "2026-12-07"
+previewOnly: true
+---
+
+## Statik çıktı nasıl çalışıyor?
+
+Portfolyonun ana sayfası, proje detayları ve blog yazıları derleme sırasında HTML’e dönüşüyor. Ziyaretçinin tarayıcısı bu hazır dosyaları açıyor. CV de aynı çıktıda bir PDF dosyası olarak duruyor.
+
+Next.js yapılandırmasında bu davranışı `output: "export"` seçeneği açıyor.
+
+```ts
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  output: "export",
+  images: {
+    unoptimized: true,
+  },
+};
+
+export default nextConfig;
+```
+
+## Yeni bir yazı eklendiğinde
+
+Her yazının başlığı, kısa açıklaması ve tarihi MDX dosyasının başında yer alıyor. Derleme bu bilgileri okuyup blog listesini, yazının adresini ve paylaşım görselini hazırlıyor. Yayımlanabilir yazılar site haritasına da ekleniyor.
+
+Yayın öncesi üç kontrol yeterli bir başlangıç sağlar.
+
+1. Yazıyı ana sayfadan ve blog listesinden aç.
+2. Mobil görünümde başlıkların ve kod bloklarının taşmadığını kontrol et.
+3. Paylaşım görseli ve site haritasındaki yazı bağlantısını doğrula.

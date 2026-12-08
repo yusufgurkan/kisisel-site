@@ -1,0 +1,33 @@
+---
+title: "Ders Çınarı haftalık planı nasıl oluşturuyor?"
+description: "Çalışma günleri, konu süreleri ve sınav tarihleri bir haftalık plana nasıl dönüşüyor?"
+date: "2026-12-08"
+previewOnly: true
+---
+
+## Planın başlangıcı
+
+“Bugün ne çalışsam?” sorusunun yanıtı, öğrencinin müsait olduğu günlere göre değişir. Ders Çınarı’nda öğrenci önce derslerini, konularını ve sınav tarihlerini ekler. Sonra hangi günlerde çalışabileceğini ve her güne ne kadar süre ayıracağını belirler.
+
+Pazartesi iki, çarşamba bir saat ayırabilen bir öğrenci için bu fark önemli. Planlama motoru konuları yerleştirirken her günün süresini ayrı değerlendirir.
+
+<Callout title="Planın girdileri">
+  Konu süresi, çalışma günü ve sınav tarihi planı doğrudan etkiler. Öğrencinin girdiği bu bilgiler, haftalık programın sınırlarını belirler.
+</Callout>
+
+## Konuları günlere dağıtmak
+
+Genetik algoritma birden fazla aday plan üretir. Sınavı yaklaşan derslere ne zaman yer verildiğine, günlük çalışma süresine ve konuların sırasına bakarak adayları puanlar. Hesaplama tarayıcıda bir Web Worker içinde yürür. Böylece plan hazırlanırken sayfanın arayüzü kullanılabilir.
+
+Hazır programda öğrenci bütün haftayı görebilir. **Bugün** kartı, o güne ayrılmış konuları gösterir. Öğrenci çalıştığı konuları burada tamamlandı olarak işaretler.
+
+<Figure
+  src="/projeler/ders-cinari/haftalik-plan.webp"
+  alt="Çalışma günleri, günlük süre ayarları ve bugün çalışılacak konuları gösteren Ders Çınarı ekranı"
+  width={960}
+  height={1177}
+>
+  Örnek verilerle oluşturulmuş haftalık ders planı.
+</Figure>
+
+Projenin çıkış hikâyesi ve planlama kararı [Ders Çınarı vaka çalışmasında](/projeler/ders-cinari).

@@ -3,8 +3,9 @@ export type ProjectImage = {
   alt: string;
   width: number;
   height: number;
-  fit: "top" | "cover" | "contain";
 };
+
+export type ProjectTone = "blue" | "peach" | "violet";
 
 type Project = {
   slug: string;
@@ -14,6 +15,7 @@ type Project = {
   technologies: string;
   url: string;
   image: ProjectImage;
+  tone: ProjectTone;
   status?: string;
 };
 
@@ -24,12 +26,12 @@ export const dersCinari = {
     "Öğrencinin sınav tarihlerine ve müsait günlerine göre genetik algoritmayla haftalık çalışma planı çıkaran, gerçek kullanıcılara açık bir web uygulaması.",
   technologies: "React · Vite · Supabase · Cloudflare Pages",
   url: "https://derscinari.com",
+  tone: "blue",
   image: {
     src: "/projeler/kartlar/ders-cinari.webp",
-    alt: "Ders Çınarı haftalık çalışma planı ekranı",
-    width: 720,
-    height: 883,
-    fit: "top",
+    alt: "Ders Çınarı açılış sayfasında çalışma programı tanıtımı ve başlama düğmeleri",
+    width: 1440,
+    height: 900,
   },
 } satisfies Project;
 
@@ -44,12 +46,12 @@ export const projects: readonly Project[] = [
       "Ziyaretçiler kataloğu kategoriye göre filtreleyip proje fotoğraflarını inceleyebiliyor ve iletişim formu ya da WhatsApp üzerinden firmaya ulaşabiliyor. Firma, yönetim panelinden kataloğa yeni projeler ekleyip form mesajlarını takip edebiliyor.",
     technologies: "Next.js · React · Tailwind CSS · Supabase",
     url: "https://gurkan-mobilya.vercel.app",
+    tone: "peach",
     image: {
       src: "/projeler/kartlar/gurkan-mobilya.webp",
-      alt: "Gürkan Mobilya kataloğundan mavi dolaplı köşe mutfak",
-      width: 720,
-      height: 541,
-      fit: "cover",
+      alt: "Gürkan Mobilya açılış sayfasında koyu fonda beyaz gardırop",
+      width: 1440,
+      height: 900,
     },
   },
   {
@@ -61,12 +63,12 @@ export const projects: readonly Project[] = [
       "Servis, araçta yapılan işlemleri ve bir sonraki bakımın tarih veya kilometre hedefini kaydedebiliyor. Müşteri, servis tarafından paylaşılan bağlantıdan aracının geçmişini ve bakım bilgilerini görebiliyor.",
     technologies: "React · Vite · Supabase",
     url: "https://zirvesanayi.vercel.app",
+    tone: "violet",
     image: {
       src: "/projeler/kartlar/zirve-sanayi.webp",
-      alt: "Zırve Sanayi uygulama simgesi",
-      width: 256,
-      height: 256,
-      fit: "contain",
+      alt: "Zırve Sanayi açılış sayfasında servis geçmişi tanıtımı ve telefon önizlemesi",
+      width: 1440,
+      height: 900,
     },
     status: "Geliştirme aşamasında",
   },

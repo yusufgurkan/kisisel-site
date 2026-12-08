@@ -5,6 +5,7 @@ import path from "node:path";
 
 const BLOG_DIR = path.join(process.cwd(), "content", "blog");
 const SLUG_PATTERN = /^[a-z0-9-]+$/;
+const showExamples = process.env.NODE_ENV === "development";
 
 const ContentSchema = z.object({
   title: z.string().min(3, "Başlık en az 3 karakter olmalı"),
@@ -14,6 +15,7 @@ const ContentSchema = z.object({
     .max(160, "SEO özeti en fazla 160 karakter olmalı"),
   date: z.coerce.date(),
   noIndex: z.boolean().default(false),
+  previewOnly: z.boolean().default(false),
 });
 
 export type ContentMeta = z.infer<typeof ContentSchema>;
@@ -31,7 +33,7 @@ function parseContent(fileContent: string) {
   return { meta, body: content };
 }
 
-export function getPostSlugs() {
+function getAllPosts() {
   return fs
     .readdirSync(BLOG_DIR)
     .filter((file) => file.endsWith(".mdx"))
@@ -40,8 +42,9 @@ export function getPostSlugs() {
       if (!SLUG_PATTERN.test(slug)) {
         throw new Error(`Geçersiz slug: "${slug}". Sadece a-z, 0-9 ve - kullan.`);
       }
-      return slug;
-    });
+      return getPost(slug);
+    })
+    .sort((a, b) => b.meta.date.getTime() - a.meta.date.getTime());
 }
 
 export function getPost(slug: string): Post {
@@ -57,8 +60,15 @@ export function getPost(slug: string): Post {
 }
 
 export function getDiscoverablePosts(): Post[] {
-  return getPostSlugs()
-    .map((slug) => getPost(slug))
-    .filter(({ meta }) => !meta.noIndex)
-    .sort((a, b) => b.meta.date.getTime() - a.meta.date.getTime());
+  return getAllPosts().filter(({ meta }) => !meta.previewOnly && !meta.noIndex);
+}
+
+export function getListedPosts(): Post[] {
+  return getAllPosts().filter(({ meta }) => meta.previewOnly ? showExamples : !meta.noIndex);
+}
+
+export function getPostSlugs() {
+  return getAllPosts()
+    .filter(({ meta }) => showExamples || !meta.previewOnly)
+    .map(({ slug }) => slug);
 }

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PostDate } from "@/components/blog/post-date";
 import { Container } from "@/components/layout/container";
 import { Card } from "@/components/ui/card";
-import { getDiscoverablePosts } from "@/lib/content";
+import { getListedPosts } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 });
 
 export default function BlogPage() {
-  const posts = getDiscoverablePosts();
+  const posts = getListedPosts();
 
   return (
     <Container className="space-y-6 py-12">
@@ -33,7 +33,10 @@ export default function BlogPage() {
                   </Link>
                 </h2>
                 <p className="text-muted">{meta.description}</p>
-                <PostDate date={meta.date} />
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <PostDate date={meta.date} />
+                  {meta.previewOnly && <span className="text-sm text-muted">Örnek yazı</span>}
+                </div>
               </Card>
             </li>
           ))}

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PostDate } from "@/components/blog/post-date";
-import { getDiscoverablePosts } from "@/lib/content";
+import { getListedPosts } from "@/lib/content";
 import { getRecentRepositories } from "@/lib/github";
 import { site } from "@/lib/site";
 
@@ -13,22 +13,25 @@ const linkedinPosts = [
 ];
 
 export async function ActivityPanel() {
-  const posts = getDiscoverablePosts().slice(0, 3);
+  const posts = getListedPosts().slice(0, 3);
   const repositories = await getRecentRepositories();
   const [github, linkedin] = site.social;
 
   return (
-    <aside aria-labelledby="guncellemeler" className="space-y-5 self-start rounded-xl border border-border bg-surface p-5 text-sm">
+    <aside aria-labelledby="guncellemeler" className="activity-panel space-y-5 self-start rounded-xl border border-border bg-surface p-5 text-sm shadow-sm">
       <h2 id="guncellemeler" className="text-lg font-semibold tracking-tight">Güncellemeler</h2>
 
-      <section aria-labelledby="guncel-yazilar" className="space-y-2">
-        <h3 id="guncel-yazilar" className="font-semibold">Son yazılar</h3>
+      <section aria-labelledby="guncel-yazilar" className="tone-peach space-y-2">
+        <h3 id="guncel-yazilar" className="activity-source font-semibold">Son yazılar</h3>
         {posts.length ? (
           <ul className="space-y-2.5">
             {posts.map(({ slug, meta }) => (
               <li key={slug} className="space-y-0.5">
                 <Link href={`/blog/${slug}`} className="title-link">{meta.title}</Link>
-                <div><PostDate date={meta.date} /></div>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <PostDate date={meta.date} />
+                  {meta.previewOnly && <span className="text-muted">· Örnek</span>}
+                </div>
               </li>
             ))}
           </ul>
@@ -37,8 +40,8 @@ export async function ActivityPanel() {
         )}
       </section>
 
-      <section aria-labelledby="guncel-github" className="space-y-2 border-t border-border pt-4">
-        <h3 id="guncel-github" className="font-semibold">
+      <section aria-labelledby="guncel-github" className="tone-violet space-y-2 border-t border-border pt-4">
+        <h3 id="guncel-github" className="activity-source font-semibold">
           <a href={github.href} className="title-link">
             GitHub <span aria-hidden="true">↗</span>
           </a>
@@ -59,8 +62,8 @@ export async function ActivityPanel() {
         )}
       </section>
 
-      <section aria-labelledby="guncel-linkedin" className="space-y-2 border-t border-border pt-4">
-        <h3 id="guncel-linkedin" className="font-semibold">
+      <section aria-labelledby="guncel-linkedin" className="tone-blue space-y-2 border-t border-border pt-4">
+        <h3 id="guncel-linkedin" className="activity-source font-semibold">
           <a href={linkedin.href} className="title-link">
             LinkedIn <span aria-hidden="true">↗</span>
           </a>

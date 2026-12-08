@@ -15,9 +15,9 @@ export default function ProjectsPage() {
     <Container className="space-y-6 py-12">
       <h1 className="text-3xl font-bold tracking-tight">Projeler</h1>
       <ul className="space-y-4">
-        {projects.map(({ slug, name, description, technologies, url, image, status }, index) => (
+        {projects.map(({ slug, name, description, technologies, url, image, status, tone }, index) => (
           <li key={slug}>
-            <ProjectCard image={image} prioritizeImage={index === 0}>
+            <ProjectCard image={image} tone={tone} prioritizeImage={index === 0}>
               <div className="space-y-3">
                 <div>
                   <h2 className="text-xl font-semibold">

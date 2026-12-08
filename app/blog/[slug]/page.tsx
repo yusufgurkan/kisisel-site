@@ -16,7 +16,7 @@ export async function generateMetadata({
     title: meta.title,
     description: meta.description,
     publishedTime: meta.date.toISOString(),
-    noIndex: meta.noIndex,
+    noIndex: meta.noIndex || meta.previewOnly,
   });
 }
 
@@ -28,19 +28,21 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "BlogPosting",
-          mainEntityOfPage: absoluteUrl(path),
-          headline: meta.title,
-          description: meta.description,
-          image: absoluteUrl(openGraphImagePath(path)),
-          author: person,
-          datePublished: meta.date.toISOString(),
-          inLanguage: "tr",
-        }}
-      />
+      {!meta.previewOnly && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            mainEntityOfPage: absoluteUrl(path),
+            headline: meta.title,
+            description: meta.description,
+            image: absoluteUrl(openGraphImagePath(path)),
+            author: person,
+            datePublished: meta.date.toISOString(),
+            inLanguage: "tr",
+          }}
+        />
+      )}
       <Container className="py-12">
         <article className="space-y-8">
           <header className="space-y-3 border-b border-border pb-6">
@@ -48,7 +50,10 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
               {meta.title}
             </h1>
             <p className="text-muted">{meta.description}</p>
-            <PostDate date={meta.date} />
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <PostDate date={meta.date} />
+              {meta.previewOnly && <span className="text-sm text-muted">Örnek yazı</span>}
+            </div>
           </header>
           <div className="prose blog-prose max-w-none">
             <Post />

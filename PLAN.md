@@ -43,6 +43,12 @@ Gürkan Mobilya ve Zırve Sanayi kartları kısa proje sayfalarına bağlandı. 
 
 Masaüstünde gezinme sola taşındı. Ana sayfanın ortasında profil, CV, iletişim ve üç proje var. Güncellemeler paneli geniş ekranda sağda, dar ekranda içeriğin altında. Panel, dizine açık son yazıları MDX'ten, son kod güncellemelerini derleme sırasında GitHub'dan alıyor. GitHub erişilemezse kayıtlı depo listesi gösteriliyor. LinkedIn'de seçilen gönderiler bağlantı olarak ekleniyor.
 
+Açık temada kırık beyaz, koyu temada grafit zemin kullanılıyor. Yeşil ana vurgu rengi. Projelerin mavi, şeftali ve mor vurguları var. Ana sayfada giriş animasyonu ve yavaş ışık hareketi, proje kartlarında fareyle üzerine gelince geçiş var. İşletim sisteminin hareketi azaltma tercihi animasyonları kapatıyor.
+
+Ana sayfa ve Projeler listesindeki kartlar, üç projenin herkese açık açılış ekranlarını gösteriyor. 1440 × 900 WebP önizlemeler orijinal oranıyla daha küçük boyutta sunuluyor.
+
+Blog ve ana sayfa yerleşimini görmek için üç `previewOnly` MDX örneği eklendi. Örnekler geliştirme sunucusunda görünür. Yayın derlemesi örneklerin sayfalarını ve paylaşım görsellerini üretmez, sitemap'e eklemez.
+
 `/hakkimda` ve özel 404 sayfası eklendi. Hakkımda sayfasında mevcut eğitim, staj ve teknoloji bilgileri kullanıldı. Tek sayfalık kısa CV'nin portfolyo kopyası telefon ve adres alanı çıkarılarak hazırlandı. CV PDF'i ve Yusuf'un verdiği e-posta, Hakkımda sayfasına bağlandı. Footer'daki e-posta bağlantısı da etkin. PDF'deki GitHub ve LinkedIn adresleri doğrulanıp sitedeki güncel profillerle eşitlendi.
 
 **SEO altyapısı hazır.** Sayfa metadata ve canonical adresleri, `sitemap.xml`, `robots.txt`, Person ve BlogPosting JSON-LD ile sayfaya özel `og.png` rotaları eklendi. `metadataBase` site adresine bağlandı. Örnek yazı `noindex`; doğrudan adresinden açılır, ana sayfada, blog listesinde ve sitemap'te görünmez. Ana sayfadaki “Son yazılar” alanı en yeni üç dizine açık yazıyı otomatik gösterir. Cloudflare Web Analytics, yayın ortamında token verilirse etkinleşir.

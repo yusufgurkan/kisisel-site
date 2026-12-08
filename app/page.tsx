@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ActivityPanel } from "@/components/layout/activity-panel";
 import { ProjectCard } from "@/components/projects/project-card";
 import { JsonLd } from "@/components/seo/json-ld";
-import { Card } from "@/components/ui/card";
 import { dersCinari, projects } from "@/lib/projects";
 import { pageMetadata, person } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -28,11 +27,11 @@ export default function Home() {
       />
       <div className="mx-auto grid w-full max-w-3xl gap-8 px-4 py-8 sm:px-6 sm:py-12 xl:max-w-none xl:grid-cols-[minmax(0,1fr)_16rem] xl:gap-7 xl:pr-0 xl:pl-8">
         <div className="min-w-0 space-y-8">
-          <header className="space-y-5 border-b border-border pb-8">
+          <header className="profile-hero space-y-5">
             <div className="space-y-3">
               <p className="text-sm font-semibold text-accent">Web geliştirici</p>
-              <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{site.name}</h1>
-              <p className="max-w-[52ch] text-base leading-7 text-muted sm:text-lg">
+              <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">{site.name}</h1>
+              <p className="max-w-[43ch] text-base leading-7 text-muted sm:text-lg">
                 {site.profile.introduction}
               </p>
             </div>
@@ -42,13 +41,13 @@ export default function Home() {
                   Projenizi konuşalım <span aria-hidden="true">↗</span>
                 </a>
               )}
-              {cvHref && <a href={cvHref} className="action-link">CV’yi görüntüle</a>}
+              {cvHref && <a href={cvHref} className="action-link">CV (PDF)</a>}
             </div>
           </header>
 
-          <section className="space-y-4" aria-labelledby="projeler">
+          <section className="home-projects space-y-4" aria-labelledby="projeler">
             <h2 id="projeler" className="text-xl font-semibold tracking-tight">Seçili projeler</h2>
-            <ProjectCard image={dersCinari.image} prioritizeImage featured>
+            <ProjectCard image={dersCinari.image} tone={dersCinari.tone} prioritizeImage>
               <div className="space-y-2.5">
                 <h3 className="text-xl font-semibold">{dersCinari.name}</h3>
                 <p className="text-muted">{dersCinari.description}</p>
@@ -65,17 +64,19 @@ export default function Home() {
               </div>
             </ProjectCard>
             <ul className="grid gap-3 sm:grid-cols-2">
-              {otherProjects.map(({ slug, name, description, status }) => (
+              {otherProjects.map(({ slug, name, description, status, image, tone }) => (
                 <li key={slug}>
-                  <Card className="h-full space-y-2">
-                    <h3>
-                      <Link href={`/projeler/${slug}`} className="title-link">
-                        {name} <span aria-hidden="true">→</span>
-                      </Link>
-                    </h3>
-                    <p className="text-sm leading-6 text-muted">{description}</p>
-                    {status && <p className="text-sm font-medium text-muted">{status}</p>}
-                  </Card>
+                  <ProjectCard image={image} tone={tone} variant="tile">
+                    <div className="space-y-2">
+                      <h3>
+                        <Link href={`/projeler/${slug}`} className="title-link">
+                          {name} <span aria-hidden="true">→</span>
+                        </Link>
+                      </h3>
+                      <p className="text-sm leading-6 text-muted">{description}</p>
+                      {status && <p className="text-sm font-medium text-muted">{status}</p>}
+                    </div>
+                  </ProjectCard>
                 </li>
               ))}
             </ul>

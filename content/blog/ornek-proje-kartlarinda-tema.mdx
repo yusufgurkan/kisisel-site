@@ -1,0 +1,26 @@
+---
+title: "Proje kartlarında açık ve koyu tema"
+description: "Ortak zeminler, proje renkleri ve hareket ayarıyla iki temada tutarlı kartlar."
+date: "2026-12-06"
+previewOnly: true
+---
+
+## Yüzeyleri ve vurguları ayırmak
+
+Açık temada kırık beyaz, koyu temada grafit zemin kullanılıyor. Ana vurgu yeşil. Proje kartlarında Ders Çınarı için mavi, Gürkan Mobilya için şeftali ve Zırve Sanayi için mor tercih edildi. Metin ve zemin renkleri iki tema için ayrı tanımlanıyor.
+
+Örneğin kartın bağlantı rengi, o projenin vurgu rengini kullanabiliyor. Böylece aynı bağlantı stili üç kartta da çalışıyor.
+
+```css
+.title-link {
+  color: var(--section-accent, var(--accent));
+}
+```
+
+## Hareketi nerede kullanmalı?
+
+Proje kartı fareyle üzerine gelindiğinde hafifçe yükseliyor. Önizleme görseli de küçük bir geçişle yakınlaşıyor. Bu hareket, kartın etkileşim alanını belli ediyor.
+
+İşletim sisteminde **hareketi azaltma** tercihi açıksa animasyonlar duruyor. Kartların başlıkları, açıklamaları ve bağlantıları her iki durumda da okunabiliyor.
+
+[Proje kartlarını incele](/projeler).
