@@ -27,9 +27,9 @@ export default function BlogPage() {
                 <h2 className="text-xl font-semibold">
                   <Link
                     href={`/blog/${slug}`}
-                    className="text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="title-link"
                   >
-                    {meta.title}
+                    {meta.title} <span aria-hidden="true">→</span>
                   </Link>
                 </h2>
                 <p className="text-muted">{meta.description}</p>

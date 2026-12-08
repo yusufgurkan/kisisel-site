@@ -6,10 +6,13 @@ const profileLinks: {
   emailHref: "mailto:yusufgk898@gmail.com",
 };
 
+const githubUsername = "yusufgurkan";
+
 export const site = {
   name: "Yusuf Gürkan",
   url: "https://yusufgurkan.vercel.app",
   description: "Yusuf Gürkan'ın kişisel sitesi: projeler ve blog yazıları.",
+  githubUsername,
   profile: {
     introduction: "Bir fikri tasarımdan yayına, yayından bakıma kadar götürmeyi seviyorum.",
     education:
@@ -33,7 +36,7 @@ export const site = {
     { label: "Hakkımda", href: "/hakkimda" },
   ],
   social: [
-    { label: "GitHub", href: "https://github.com/yusufgurkan" },
+    { label: "GitHub", href: `https://github.com/${githubUsername}` },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/yusuf-gurkan/" },
   ],
 } as const;

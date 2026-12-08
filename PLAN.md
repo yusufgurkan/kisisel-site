@@ -25,9 +25,9 @@ Yaşayan yol haritası. Her adım bitince işaretlenir. Çalışma birimi: 1 blo
 | Yorum / form     | Yok                                       | Spam, moderasyon ve KVKK yükü. Yerine e-posta ve LinkedIn.                                                                                                             |
 | Alan adı         | Şimdilik `yusufgurkan.vercel.app`, ileride `yusufgurkan.com` (blog `/blog` altında, alt alan adı değil) | Maliyet (~550 TL/yıl, gelir yokken alınmadı). URL sadece `lib/site.ts`'de durduğu için taşımak kolay. |
 
-## Kaldığımız yer (2026-12-07)
+## Kaldığımız yer (2026-12-08)
 
-**Biten:** Faz 0, Faz 1 / Blok 1 (temel ve tasarım), Blok 2 (blog altyapısı) ve Blok 4'ün SEO altyapısı. Blok 3'te sayfalar, CV ve iletişim bağlantıları hazır. Vaka ve ana sayfa giriş metni bekliyor. Blok 5'in yerel kontrolleri yapıldı, son içerik ve canlı yayın kontrolleri bekliyor.
+**Biten:** Faz 0, Faz 1 / Blok 1 (temel ve tasarım), Blok 2 (blog altyapısı) ve Blok 4'ün SEO altyapısı. Blok 3'te sayfalar, CV, iletişim bağlantıları ve Ders Çınarı vaka metni hazır. Ana sayfa giriş metni bekliyor. Blok 5'in yerel kontrolleri yapıldı, son içerik ve canlı yayın kontrolleri bekliyor.
 
 `/blog` yazıları yeni tarihten eskiye listeliyor. Yazı detayı ve mevcut OG görseli başlıklarını frontmatter'dan alıyor. Yeni MDX dosyalarından yazı ve OG rotaları otomatik üretiliyor. Yazı gövdesinde Typography, açık ve koyu Shiki temaları, `Callout` ve `Figure` var.
 
@@ -37,7 +37,11 @@ Yaşayan yol haritası. Her adım bitince işaretlenir. Çalışma birimi: 1 blo
 
 Ders Çınarı kartının başlığı `/projeler/ders-cinari` sayfasını açıyor. Yusuf sayfanın açıldığını yerel önizlemede doğruladı. Vaka metni için `content/projects/ders-cinari.mdx` bağlandı. Geçici bir MDX başlığıyla içerik gösterimi ve yerel HTTP üzerinden bağlantılar doğrulandı.
 
-Ders Çınarı detayına örnek verili haftalık plan ve mobil ders kartları ekranları eklendi. `npm run lint` ve `npm run build` geçti. İki görselin dosyası, boyutları ve alternatif metinleri statik çıktıda doğrulandı. Vaka metni Yusuf'tan bekleniyor.
+Ders Çınarı detayına örnek verili haftalık plan ve mobil ders kartları ekranları eklendi. `npm run lint` ve `npm run build` geçti. İki görselin dosyası, boyutları ve alternatif metinleri statik çıktıda doğrulandı. Vaka metni, Yusuf'un anlattığı öğrenci problemini, haftalık plan oluşturma akışını ve genetik algoritma kararını açıklıyor.
+
+Gürkan Mobilya ve Zırve Sanayi kartları kısa proje sayfalarına bağlandı. Üç proje detayı ortak rotadan statik üretiliyor. Açık ve koyu tema renkleri mevcut token'larda güncellendi. Menü, başlık ve işlem bağlantılarındaki tekrar eden sınıflar ortak stillere taşındı.
+
+Masaüstünde gezinme sola taşındı. Ana sayfanın ortasında profil, CV, iletişim ve üç proje var. Güncellemeler paneli geniş ekranda sağda, dar ekranda içeriğin altında. Panel, dizine açık son yazıları MDX'ten, son kod güncellemelerini derleme sırasında GitHub'dan alıyor. GitHub erişilemezse kayıtlı depo listesi gösteriliyor. LinkedIn'de seçilen gönderiler bağlantı olarak ekleniyor.
 
 `/hakkimda` ve özel 404 sayfası eklendi. Hakkımda sayfasında mevcut eğitim, staj ve teknoloji bilgileri kullanıldı. Tek sayfalık kısa CV'nin portfolyo kopyası telefon ve adres alanı çıkarılarak hazırlandı. CV PDF'i ve Yusuf'un verdiği e-posta, Hakkımda sayfasına bağlandı. Footer'daki e-posta bağlantısı da etkin. PDF'deki GitHub ve LinkedIn adresleri doğrulanıp sitedeki güncel profillerle eşitlendi.
 
@@ -53,7 +57,7 @@ Altyapı sürümü Blok 2, 3 ve 4 çalışmalarını kapsıyor. Yusuf, CV ve yaz
 
 ### Sıradaki işler
 
-1. **İçerik.** Yusuf'un Ders Çınarı vaka metnini ve iki blog yazısını ekle. Ana sayfa girişini Yusuf'un kendi metniyle güncelle.
+1. **İçerik.** Yusuf'un iki blog yazısını ekle. Ana sayfa girişini Yusuf'un kendi metniyle güncelle.
 2. **Son yerel kontrol.** İçerik geldikten sonra lint, build ve mobil Lighthouse çalıştır. Yayına girecek yazıların listede ve sitemap'te yer aldığını, klavye odağını ve mobil görünümü doğrula.
 3. **Son yayın kontrolü.** İçerik değişikliklerini commit et ve Vercel dağıtımını doğrula. Canlıda LinkedIn paylaşım görselleri, Rich Results Test, sitemap ve Search Console kontrollerini yap.
 
@@ -82,14 +86,15 @@ Kodlama ve kontroller Codex'te. Vaka, ana sayfa girişi ve blog metinlerini Yusu
   - [x] Ana sayfa iskeleti (`Card` bileşeni, Ders Çınarı kartı; giriş metni LinkedIn'den, Yusuf sonra kendi cümleleriyle düzenleyecek)
 - [x] **Blok 2: Blog altyapısı:** `lib/content.ts` + zod, `mdx-components.tsx`, Callout, Figure, kod renklendirme, `/blog` ve `/blog/[slug]`
 - [ ] **Blok 3: Sayfalar ve profil**
-  - [x] `/projeler`, Ders Çınarı vaka sayfası, `/hakkimda`, 404 ve üç proje kartının görselleri
+  - [x] `/projeler`, üç proje detay sayfası, `/hakkimda`, 404 ve üç proje kartının görselleri
   - [x] Telefon ve adres içermeyen CV PDF ve e-posta bağlantıları
-  - [ ] Vaka metni ve ana sayfa giriş metni
+  - [x] Ders Çınarı vaka metni
+  - [ ] Ana sayfa giriş metni
 - [x] **Blok 4: SEO altyapısı:** metadata, canonical, `sitemap.ts`, `robots.ts`, JSON-LD (Person, BlogPosting), OG şablonu (`og.png` route handler ile, R8)
   - [ ] Analitiği etkinleştirme kararı ve gerekirse Vercel'de Cloudflare token'ı
 - [ ] **Blok 5: Kontrol ve yayın:** Lighthouse, erişilebilirlik, mobil, LinkedIn OG testi, Search Console
 - [ ] **İçerik (kodla paralel, Yusuf yazar):**
-  - [ ] Ders Çınarı vaka çalışması
+  - [x] Ders Çınarı vaka çalışması
   - [ ] Yazı 1: "Ders Çınarı'nı nasıl yaptım" (genel bakış, mimari, Supabase / RLS)
   - [ ] Yazı 2: "Vercel'den Cloudflare'e neden ve nasıl geçtim"
 - **Yayın kuralı:** 2 yazı ve vaka çalışması hazır olmadan site paylaşılmaz.

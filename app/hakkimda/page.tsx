@@ -25,10 +25,7 @@ export default function AboutPage() {
         <p>{profile.education}</p>
         <p>{profile.experience}</p>
         {profileLinks.cvHref && (
-          <a
-            href={profileLinks.cvHref}
-            className="inline-block text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
+          <a href={profileLinks.cvHref} className="action-link">
             CV’yi görüntüle (PDF)
           </a>
         )}
@@ -55,11 +52,8 @@ export default function AboutPage() {
           <h2 id="iletisim" className="text-xl font-semibold">
             İletişim
           </h2>
-          <a
-            href={profileLinks.emailHref}
-            className="inline-block text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            {profileLinks.emailHref.slice("mailto:".length)}
+          <a href={profileLinks.emailHref} className="action-link">
+            <span className="wrap-anywhere">{profileLinks.emailHref.slice("mailto:".length)}</span>
           </a>
         </section>
       )}

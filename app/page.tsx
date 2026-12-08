@@ -1,10 +1,9 @@
 import Link from "next/link";
-import { PostDate } from "@/components/blog/post-date";
-import { Container } from "@/components/layout/container";
+import { ActivityPanel } from "@/components/layout/activity-panel";
 import { ProjectCard } from "@/components/projects/project-card";
 import { JsonLd } from "@/components/seo/json-ld";
-import { getDiscoverablePosts } from "@/lib/content";
-import { dersCinari } from "@/lib/projects";
+import { Card } from "@/components/ui/card";
+import { dersCinari, projects } from "@/lib/projects";
 import { pageMetadata, person } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -15,7 +14,8 @@ export const metadata = pageMetadata({
 });
 
 export default function Home() {
-  const recentPosts = getDiscoverablePosts().slice(0, 3);
+  const otherProjects = projects.filter(({ slug }) => slug !== dersCinari.slug);
+  const { cvHref, emailHref } = site.profileLinks;
 
   return (
     <>
@@ -26,70 +26,63 @@ export default function Home() {
           sameAs: site.social.map(({ href }) => href),
         }}
       />
-      <Container className="space-y-12 py-12">
-        <section className="space-y-4">
-          <h1 className="text-3xl font-bold tracking-tight">{site.name}</h1>
-          <p>
-            {site.profile.introduction} {site.profile.education}
-          </p>
-          <p>{site.profile.experience}</p>
-          <p className="font-mono text-sm text-muted">
-            {site.profile.technologies.join(" · ")}
-          </p>
-        </section>
+      <div className="mx-auto grid w-full max-w-3xl gap-8 px-4 py-8 sm:px-6 sm:py-12 xl:max-w-none xl:grid-cols-[minmax(0,1fr)_16rem] xl:gap-7 xl:pr-0 xl:pl-8">
+        <div className="min-w-0 space-y-8">
+          <header className="space-y-5 border-b border-border pb-8">
+            <div className="space-y-3">
+              <p className="text-sm font-semibold text-accent">Web geliştirici</p>
+              <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{site.name}</h1>
+              <p className="max-w-[52ch] text-base leading-7 text-muted sm:text-lg">
+                {site.profile.introduction}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              {emailHref && (
+                <a href={emailHref} className="action-link action-link-primary">
+                  Projenizi konuşalım <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {cvHref && <a href={cvHref} className="action-link">CV’yi görüntüle</a>}
+            </div>
+          </header>
 
-        <section className="space-y-4" aria-labelledby="projeler">
-          <h2 id="projeler" className="text-xl font-semibold">
-            Projeler
-          </h2>
-          <ProjectCard image={dersCinari.image}>
-            <h3 className="font-semibold">
-              <a
-                href={dersCinari.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                {dersCinari.name}
-                <span className="sr-only"> (yeni sekmede açılır)</span>
-              </a>
-            </h3>
-            <p className="mt-2 text-muted">{dersCinari.description}</p>
-            <p className="mt-3 font-mono text-sm text-muted">
-              {dersCinari.technologies}
-            </p>
-          </ProjectCard>
-          <Link
-            href="/projeler"
-            className="inline-block text-sm text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            Tüm projeler
-          </Link>
-        </section>
-
-        <section className="space-y-4" aria-labelledby="yazilar">
-          <h2 id="yazilar" className="text-xl font-semibold">
-            Son yazılar
-          </h2>
-          {recentPosts.length === 0 ? (
-            <p className="text-muted">Yazılar yakında.</p>
-          ) : (
-            <ul className="space-y-3">
-              {recentPosts.map(({ slug, meta }) => (
-                <li key={slug}>
-                  <Link
-                    href={`/blog/${slug}`}
-                    className="text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                  >
-                    {meta.title}
+          <section className="space-y-4" aria-labelledby="projeler">
+            <h2 id="projeler" className="text-xl font-semibold tracking-tight">Seçili projeler</h2>
+            <ProjectCard image={dersCinari.image} prioritizeImage featured>
+              <div className="space-y-2.5">
+                <h3 className="text-xl font-semibold">{dersCinari.name}</h3>
+                <p className="text-muted">{dersCinari.description}</p>
+                <p className="font-mono text-sm text-muted">{dersCinari.technologies}</p>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <Link href={`/projeler/${dersCinari.slug}`} className="action-link">
+                    Vaka çalışmasını oku <span aria-hidden="true">→</span>
                   </Link>
-                  <div><PostDate date={meta.date} /></div>
+                  <a href={dersCinari.url} target="_blank" rel="noopener noreferrer" className="title-link text-sm">
+                    Canlı uygulama <span aria-hidden="true">↗</span>
+                    <span className="sr-only"> (yeni sekmede açılır)</span>
+                  </a>
+                </div>
+              </div>
+            </ProjectCard>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {otherProjects.map(({ slug, name, description, status }) => (
+                <li key={slug}>
+                  <Card className="h-full space-y-2">
+                    <h3>
+                      <Link href={`/projeler/${slug}`} className="title-link">
+                        {name} <span aria-hidden="true">→</span>
+                      </Link>
+                    </h3>
+                    <p className="text-sm leading-6 text-muted">{description}</p>
+                    {status && <p className="text-sm font-medium text-muted">{status}</p>}
+                  </Card>
                 </li>
               ))}
             </ul>
-          )}
-        </section>
-      </Container>
+          </section>
+        </div>
+        <ActivityPanel />
+      </div>
     </>
   );
 }

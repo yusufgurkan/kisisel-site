@@ -7,11 +7,8 @@ export default function NotFound() {
       <h1 className="text-3xl font-bold tracking-tight">
         404 · Sayfa bulunamadı
       </h1>
-      <Link
-        href="/"
-        className="inline-block text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-      >
-        Ana sayfaya dön
+      <Link href="/" className="action-link">
+        <span aria-hidden="true">←</span> Ana sayfaya dön
       </Link>
     </Container>
   );

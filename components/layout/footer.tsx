@@ -10,14 +10,14 @@ export function Footer() {
         <p>
           © {year} {site.name}
         </p>
-        <ul className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <ul className="flex flex-wrap items-center gap-1">
           {site.social.map((item) => (
             <li key={item.href}>
               <a
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="nav-link"
               >
                 {item.label}
                 <span className="sr-only"> (yeni sekmede açılır)</span>
@@ -28,7 +28,7 @@ export function Footer() {
             <li>
               <a
                 href={site.profileLinks.emailHref}
-                className="hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="nav-link"
               >
                 E-posta
               </a>

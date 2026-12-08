@@ -13,13 +13,19 @@ export function ProjectCard({
   children,
   image,
   prioritizeImage = false,
+  featured = false,
 }: {
   children: ReactNode;
   image: ProjectImage;
   prioritizeImage?: boolean;
+  featured?: boolean;
 }) {
+  const layout = featured
+    ? "grid gap-4"
+    : "grid items-center gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,15rem)] sm:gap-6";
+
   return (
-    <Card className="grid items-center gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,15rem)] sm:gap-6">
+    <Card className={layout}>
       <div>{children}</div>
       <div className="overflow-hidden rounded-md border border-border bg-background">
         <Image
@@ -29,7 +35,7 @@ export function ProjectCard({
           height={image.height}
           loading={prioritizeImage ? "eager" : "lazy"}
           fetchPriority={prioritizeImage ? "high" : undefined}
-          className={`aspect-video w-full ${previewFit[image.fit]}`}
+          className={`${featured ? "aspect-[16/8]" : "aspect-video"} w-full ${previewFit[image.fit]}`}
         />
       </div>
     </Card>

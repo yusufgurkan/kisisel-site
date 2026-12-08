@@ -40,11 +40,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             Ana içeriğe geç
           </a>
-          <Header />
-          <main id="ana-icerik" tabIndex={-1}>
-            {children}
-          </main>
-          <Footer />
+          <div className="mx-auto grid w-full max-w-[86rem] flex-1 grid-cols-[minmax(0,1fr)] lg:grid-cols-[11rem_minmax(0,1fr)] lg:px-6 xl:px-10">
+            <Header />
+            <div className="flex min-w-0 flex-col">
+              <main id="ana-icerik" tabIndex={-1} className="flex-1">
+                {children}
+              </main>
+              <Footer />
+            </div>
+          </div>
         </ThemeProvider>
         {analyticsToken && (
           <Script

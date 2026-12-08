@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/",
     ...site.nav.map(({ href }) => href),
-    ...projects.flatMap(({ detailsPath }) => (detailsPath ? [detailsPath] : [])),
+    ...projects.map(({ slug }) => `/projeler/${slug}`),
     ...getDiscoverablePosts().map(({ slug }) => `/blog/${slug}`),
   ];
 

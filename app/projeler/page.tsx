@@ -15,36 +15,24 @@ export default function ProjectsPage() {
     <Container className="space-y-6 py-12">
       <h1 className="text-3xl font-bold tracking-tight">Projeler</h1>
       <ul className="space-y-4">
-        {projects.map(({ name, description, technologies, url, image, detailsPath, status }, index) => (
-          <li key={name}>
+        {projects.map(({ slug, name, description, technologies, url, image, status }, index) => (
+          <li key={slug}>
             <ProjectCard image={image} prioritizeImage={index === 0}>
               <div className="space-y-3">
                 <div>
                   <h2 className="text-xl font-semibold">
-                    {detailsPath ? (
-                      <Link
-                        href={detailsPath}
-                        className="text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                      >
-                        {name}
-                      </Link>
-                    ) : (
-                      name
-                    )}
+                    <Link href={`/projeler/${slug}`} className="title-link">
+                      {name} <span aria-hidden="true">→</span>
+                    </Link>
                   </h2>
                   {status && <p className="text-sm text-muted">{status}</p>}
                 </div>
                 <p className="text-muted">{description}</p>
                 <p className="font-mono text-sm text-muted">{technologies}</p>
-                <p>
-                  <a
-                    href={url}
-                    className="text-sm text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                  >
-                    <span className="sr-only">{name} — </span>
-                    Siteyi ziyaret et
-                  </a>
-                </p>
+                <a href={url} className="action-link">
+                  <span><span className="sr-only">{name} </span>Siteyi ziyaret et</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
               </div>
             </ProjectCard>
           </li>

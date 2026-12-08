@@ -7,16 +7,18 @@ export type ProjectImage = {
 };
 
 type Project = {
+  slug: string;
   name: string;
   description: string;
+  overview?: string;
   technologies: string;
   url: string;
   image: ProjectImage;
-  detailsPath?: string;
   status?: string;
 };
 
 export const dersCinari = {
+  slug: "ders-cinari",
   name: "Ders Çınarı",
   description:
     "Öğrencinin sınav tarihlerine ve müsait günlerine göre genetik algoritmayla haftalık çalışma planı çıkaran, gerçek kullanıcılara açık bir web uygulaması.",
@@ -29,15 +31,17 @@ export const dersCinari = {
     height: 883,
     fit: "top",
   },
-  detailsPath: "/projeler/ders-cinari",
 } satisfies Project;
 
 export const projects: readonly Project[] = [
   dersCinari,
   {
+    slug: "gurkan-mobilya",
     name: "Gürkan Mobilya",
     description:
-      "Özel ölçü mutfak, gardırop ve mobilya projelerini sergileyen web kataloğu. Yönetim panelinden projeler ve iletişim formu mesajları yönetiliyor.",
+      "Özel ölçü mutfak, gardırop ve mobilya projelerini sergileyen bir web kataloğu.",
+    overview:
+      "Ziyaretçiler kataloğu kategoriye göre filtreleyip proje fotoğraflarını inceleyebiliyor ve iletişim formu ya da WhatsApp üzerinden firmaya ulaşabiliyor. Firma, yönetim panelinden kataloğa yeni projeler ekleyip form mesajlarını takip edebiliyor.",
     technologies: "Next.js · React · Tailwind CSS · Supabase",
     url: "https://gurkan-mobilya.vercel.app",
     image: {
@@ -49,9 +53,12 @@ export const projects: readonly Project[] = [
     },
   },
   {
+    slug: "zirve-sanayi",
     name: "Zırve Sanayi",
     description:
-      "Oto servislerinin araç geçmişini kaydetmesine, yaklaşan bakımları takip etmesine ve müşterileriyle servis kayıtlarını paylaşmasına yardımcı olan web uygulaması.",
+      "Oto servisleri için araç geçmişini ve bakım kayıtlarını bir araya getiren web uygulaması.",
+    overview:
+      "Servis, araçta yapılan işlemleri ve bir sonraki bakımın tarih veya kilometre hedefini kaydedebiliyor. Müşteri, servis tarafından paylaşılan bağlantıdan aracının geçmişini ve bakım bilgilerini görebiliyor.",
     technologies: "React · Vite · Supabase",
     url: "https://zirvesanayi.vercel.app",
     image: {
@@ -64,3 +71,7 @@ export const projects: readonly Project[] = [
     status: "Geliştirme aşamasında",
   },
 ];
+
+export function getProject(slug: string) {
+  return projects.find((project) => project.slug === slug);
+}
