@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { PostDate } from "@/components/blog/post-date";
+import { PostImage, SanityPostBody } from "@/components/blog/sanity-post-body";
 import { Container } from "@/components/layout/container";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getPost, getPostSlugs } from "@/lib/content";
@@ -9,7 +11,9 @@ export async function generateMetadata({
   params,
 }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const { meta } = getPost(slug);
+  const post = await getPost(slug);
+  if (!post) notFound();
+  const { meta } = post;
 
   return pageMetadata({
     path: `/blog/${slug}`,
@@ -22,8 +26,12 @@ export async function generateMetadata({
 
 export default async function Page({ params }: PageProps<"/blog/[slug]">) {
   const { slug } = await params;
-  const { meta } = getPost(slug);
-  const { default: Post } = await import(`@/content/blog/${slug}.mdx`);
+  const post = await getPost(slug);
+  if (!post) notFound();
+  const { meta } = post;
+  const MdxPost = post.source === "mdx"
+    ? (await import(`@/content/blog/${slug}.mdx`)).default
+    : null;
   const path = `/blog/${slug}`;
 
   return (
@@ -56,7 +64,13 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
             </div>
           </header>
           <div className="prose blog-prose max-w-none">
-            <Post />
+            {post.source === "sanity" && (
+              <>
+                {post.content.cover && <PostImage image={post.content.cover} cover />}
+                <SanityPostBody body={post.content.body} />
+              </>
+            )}
+            {MdxPost && <MdxPost />}
           </div>
         </article>
       </Container>
@@ -64,8 +78,8 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
   );
 }
 
-export function generateStaticParams() {
-  return getPostSlugs().map((slug) => ({ slug }));
+export async function generateStaticParams() {
+  return (await getPostSlugs()).map((slug) => ({ slug }));
 }
 
 export const dynamicParams = false;

@@ -5,8 +5,8 @@ import { site } from "@/lib/site";
 export const dynamic = "force-static";
 export const dynamicParams = false;
 
-export function generateStaticParams() {
-  return getPostSlugs().map((slug) => ({ slug }));
+export async function generateStaticParams() {
+  return (await getPostSlugs()).map((slug) => ({ slug }));
 }
 
 export async function GET(
@@ -14,6 +14,7 @@ export async function GET(
   { params }: RouteContext<"/blog/[slug]/og.png">,
 ) {
   const { slug } = await params;
-  const { meta } = getPost(slug);
-  return renderOpenGraphImage(meta.title, `Blog · ${site.name}`);
+  const post = await getPost(slug);
+  if (!post) return new Response(null, { status: 404 });
+  return renderOpenGraphImage(post.meta.title, `Blog · ${site.name}`);
 }

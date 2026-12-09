@@ -6,12 +6,13 @@ import { site } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await getDiscoverablePosts();
   const paths = [
     "/",
     ...site.nav.map(({ href }) => href),
     ...projects.map(({ slug }) => `/projeler/${slug}`),
-    ...getDiscoverablePosts().map(({ slug }) => `/blog/${slug}`),
+    ...posts.map(({ slug }) => `/blog/${slug}`),
   ];
 
   return paths.map((path) => ({ url: absoluteUrl(path) }));

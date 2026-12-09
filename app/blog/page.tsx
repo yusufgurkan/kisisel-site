@@ -11,8 +11,8 @@ export const metadata = pageMetadata({
   description: "Yazılım geliştirme, web projeleri ve öğrendiklerim üzerine yazılar.",
 });
 
-export default function BlogPage() {
-  const posts = getListedPosts();
+export default async function BlogPage() {
+  const posts = await getListedPosts();
 
   return (
     <Container className="space-y-6 py-12">

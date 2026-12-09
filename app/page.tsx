@@ -3,6 +3,7 @@ import { ActivityPanel } from "@/components/layout/activity-panel";
 import { ProjectCard } from "@/components/projects/project-card";
 import { JsonLd } from "@/components/seo/json-ld";
 import { dersCinari, projects } from "@/lib/projects";
+import { getSanityContent } from "@/lib/sanity";
 import { pageMetadata, person } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -12,7 +13,8 @@ export const metadata = pageMetadata({
   description: site.description,
 });
 
-export default function Home() {
+export default async function Home() {
+  const { introduction } = await getSanityContent();
   const otherProjects = projects.filter(({ slug }) => slug !== dersCinari.slug);
   const { cvHref, emailHref } = site.profileLinks;
 
@@ -32,7 +34,7 @@ export default function Home() {
               <p className="text-sm font-semibold text-accent">Web geliştirici</p>
               <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">{site.name}</h1>
               <p className="max-w-[43ch] text-base leading-7 text-muted sm:text-lg">
-                {site.profile.introduction}
+                {introduction ?? site.profile.introduction}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2.5">

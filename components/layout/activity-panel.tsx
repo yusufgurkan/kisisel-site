@@ -13,8 +13,7 @@ const linkedinPosts = [
 ];
 
 export async function ActivityPanel() {
-  const posts = getListedPosts().slice(0, 3);
-  const repositories = await getRecentRepositories();
+  const [posts, repositories] = await Promise.all([getListedPosts(), getRecentRepositories()]);
   const [github, linkedin] = site.social;
 
   return (
@@ -25,7 +24,7 @@ export async function ActivityPanel() {
         <h3 id="guncel-yazilar" className="activity-source font-semibold">Son yazılar</h3>
         {posts.length ? (
           <ul className="space-y-2.5">
-            {posts.map(({ slug, meta }) => (
+            {posts.slice(0, 3).map(({ slug, meta }) => (
               <li key={slug} className="space-y-0.5">
                 <Link href={`/blog/${slug}`} className="title-link">{meta.title}</Link>
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">

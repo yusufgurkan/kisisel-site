@@ -25,7 +25,7 @@ Yaşayan yol haritası. Her adım bitince işaretlenir. Çalışma birimi: 1 blo
 | Yorum / form     | Yok                                       | Spam, moderasyon ve KVKK yükü. Yerine e-posta ve LinkedIn.                                                                                                             |
 | Alan adı         | Şimdilik `yusufgurkan.vercel.app`, ileride `yusufgurkan.com` (blog `/blog` altında, alt alan adı değil) | Maliyet (~550 TL/yıl, gelir yokken alınmadı). URL sadece `lib/site.ts`'de durduğu için taşımak kolay. |
 
-## Kaldığımız yer (2026-12-08)
+## Kaldığımız yer (2026-12-09)
 
 **Biten:** Faz 0, Faz 1 / Blok 1 (temel ve tasarım), Blok 2 (blog altyapısı) ve Blok 4'ün SEO altyapısı. Blok 3'te sayfalar, CV, iletişim bağlantıları ve Ders Çınarı vaka metni hazır. Ana sayfa giriş metni bekliyor. Blok 5'in yerel kontrolleri yapıldı, son içerik ve canlı yayın kontrolleri bekliyor.
 
@@ -49,6 +49,8 @@ Ana sayfa ve Projeler listesindeki kartlar, üç projenin herkese açık açıl�
 
 Blog ve ana sayfa yerleşimini görmek için üç `previewOnly` MDX örneği eklendi. Örnekler geliştirme sunucusunda görünür. Yayın derlemesi örneklerin sayfalarını ve paylaşım görsellerini üretmez, sitemap'e eklemez.
 
+Blog yazıları ve ana sayfa girişini telefondan düzenlemek için ayrı Sanity Studio eklendi. Mevcut ana sayfa giriş metni panele aktarıldı. Site, yayımlanan içerikleri derleme sırasında okuyup statik HTML üretir. Örnek API yanıtıyla ana sayfa, blog listesi, yazı, paylaşım görseli ve sitemap çıktıları doğrulandı. Gerçek Sanity verisiyle statik derleme geçti. Sanity, yayımlanan içerik değişikliklerinde Vercel'in üretim dalını yeniden dağıtacak şekilde bağlandı. [İçerik paneli](https://yusufgurkan-portfolyo.sanity.studio/)
+
 `/hakkimda` ve özel 404 sayfası eklendi. Hakkımda sayfasında mevcut eğitim, staj ve teknoloji bilgileri kullanıldı. Tek sayfalık kısa CV'nin portfolyo kopyası telefon ve adres alanı çıkarılarak hazırlandı. CV PDF'i ve Yusuf'un verdiği e-posta, Hakkımda sayfasına bağlandı. Footer'daki e-posta bağlantısı da etkin. PDF'deki GitHub ve LinkedIn adresleri doğrulanıp sitedeki güncel profillerle eşitlendi.
 
 **SEO altyapısı hazır.** Sayfa metadata ve canonical adresleri, `sitemap.xml`, `robots.txt`, Person ve BlogPosting JSON-LD ile sayfaya özel `og.png` rotaları eklendi. `metadataBase` site adresine bağlandı. Örnek yazı `noindex`; doğrudan adresinden açılır, ana sayfada, blog listesinde ve sitemap'te görünmez. Ana sayfadaki “Son yazılar” alanı en yeni üç dizine açık yazıyı otomatik gösterir. Cloudflare Web Analytics, yayın ortamında token verilirse etkinleşir.
@@ -63,9 +65,10 @@ Altyapı sürümü Blok 2, 3 ve 4 çalışmalarını kapsıyor. Yusuf, CV ve yaz
 
 ### Sıradaki işler
 
-1. **İçerik.** Yusuf'un iki blog yazısını ekle. Ana sayfa girişini Yusuf'un kendi metniyle güncelle.
-2. **Son yerel kontrol.** İçerik geldikten sonra lint, build ve mobil Lighthouse çalıştır. Yayına girecek yazıların listede ve sitemap'te yer aldığını, klavye odağını ve mobil görünümü doğrula.
-3. **Son yayın kontrolü.** İçerik değişikliklerini commit et ve Vercel dağıtımını doğrula. Canlıda LinkedIn paylaşım görselleri, Rich Results Test, sitemap ve Search Console kontrollerini yap.
+1. **İçerik paneli.** Vercel'de Sanity üzerinden tetiklenen üretim dağıtımını doğrula.
+2. **İçerik.** Yusuf iki blog yazısını ve ana sayfa girişini panelden yayımlar.
+3. **Son yerel kontrol.** İçerik geldikten sonra lint, build ve mobil Lighthouse çalıştır. Yayına girecek yazıların listede ve sitemap'te yer aldığını, klavye odağını ve mobil görünümü doğrula.
+4. **Son yayın kontrolü.** Vercel dağıtımını doğrula. Canlıda LinkedIn paylaşım görselleri, Rich Results Test, sitemap ve Search Console kontrollerini yap.
 
 Kodlama ve kontroller Codex'te. Vaka, ana sayfa girişi ve blog metinlerini Yusuf sağlar.
 

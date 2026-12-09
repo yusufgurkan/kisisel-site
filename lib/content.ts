@@ -1,7 +1,9 @@
 import matter from "gray-matter";
+import { cache } from "react";
 import { z } from "zod";
 import fs from "node:fs";
 import path from "node:path";
+import { getSanityContent, type SanityPost } from "./sanity";
 
 const BLOG_DIR = path.join(process.cwd(), "content", "blog");
 const SLUG_PATTERN = /^[a-z0-9-]+$/;
@@ -18,57 +20,63 @@ const ContentSchema = z.object({
   previewOnly: z.boolean().default(false),
 });
 
-export type ContentMeta = z.infer<typeof ContentSchema>;
+type ContentMeta = z.infer<typeof ContentSchema>;
 
-export type Post = {
+type Post = {
   slug: string;
   meta: ContentMeta;
-  body: string;
-};
+} & ({ source: "mdx" } | { source: "sanity"; content: SanityPost });
 
-function parseContent(fileContent: string) {
-  const { data, content } = matter(fileContent);
-  const meta = ContentSchema.parse(data);
+const getAllPosts = cache(async () => {
+  const { posts: cmsPosts } = await getSanityContent();
+  const posts = new Map<string, Post>();
 
-  return { meta, body: content };
-}
+  for (const content of cmsPosts) {
+    const { slug } = content;
+    if (posts.has(slug)) {
+      throw new Error(`Sanity'de aynı blog adresini kullanan yazılar var: "${slug}".`);
+    }
+    posts.set(slug, { slug, source: "sanity", meta: ContentSchema.parse(content), content });
+  }
 
-function getAllPosts() {
-  return fs
+  const files = fs
     .readdirSync(BLOG_DIR)
     .filter((file) => file.endsWith(".mdx"))
-    .map((file) => file.replace(/\.mdx$/, ""))
-    .map((slug) => {
-      if (!SLUG_PATTERN.test(slug)) {
-        throw new Error(`Geçersiz slug: "${slug}". Sadece a-z, 0-9 ve - kullan.`);
-      }
-      return getPost(slug);
-    })
+    .map((file) => file.replace(/\.mdx$/, ""));
+
+  for (const slug of files) {
+    if (!SLUG_PATTERN.test(slug)) {
+      throw new Error(`Geçersiz slug: "${slug}". Sadece a-z, 0-9 ve - kullan.`);
+    }
+    if (!posts.has(slug)) posts.set(slug, readMdxPost(slug));
+  }
+
+  return [...posts.values()]
+    .filter(({ meta }) => showExamples || !meta.previewOnly)
     .sort((a, b) => b.meta.date.getTime() - a.meta.date.getTime());
-}
+});
 
-export function getPost(slug: string): Post {
-  const filePath = path.join(BLOG_DIR, `${slug}.mdx`);
-  const raw = fs.readFileSync(filePath, "utf8");
-
+function readMdxPost(slug: string): Post {
+  const raw = fs.readFileSync(path.join(BLOG_DIR, `${slug}.mdx`), "utf8");
   try {
-    const { meta, body } = parseContent(raw);
-    return { slug, meta, body };
+    return { slug, source: "mdx", meta: ContentSchema.parse(matter(raw).data) };
   } catch (error) {
     throw new Error(`"${slug}.mdx" geçersiz: ${error}`);
   }
 }
 
-export function getDiscoverablePosts(): Post[] {
-  return getAllPosts().filter(({ meta }) => !meta.previewOnly && !meta.noIndex);
+export async function getPost(slug: string) {
+  return (await getAllPosts()).find((post) => post.slug === slug);
 }
 
-export function getListedPosts(): Post[] {
-  return getAllPosts().filter(({ meta }) => meta.previewOnly ? showExamples : !meta.noIndex);
+export async function getDiscoverablePosts() {
+  return (await getAllPosts()).filter(({ meta }) => !meta.previewOnly && !meta.noIndex);
 }
 
-export function getPostSlugs() {
-  return getAllPosts()
-    .filter(({ meta }) => showExamples || !meta.previewOnly)
-    .map(({ slug }) => slug);
+export async function getListedPosts() {
+  return (await getAllPosts()).filter(({ meta }) => meta.previewOnly || !meta.noIndex);
+}
+
+export async function getPostSlugs() {
+  return (await getAllPosts()).map(({ slug }) => slug);
 }
