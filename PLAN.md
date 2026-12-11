@@ -43,7 +43,7 @@ Gürkan Mobilya ve Zırve Sanayi kartları kısa proje sayfalarına bağlandı. 
 
 Masaüstünde gezinme sola taşındı. Ana sayfanın ortasında profil, CV, iletişim ve üç proje var. Güncellemeler paneli geniş ekranda sağda, dar ekranda içeriğin altında. Panel, dizine açık son yazıları MDX'ten, son kod güncellemelerini derleme sırasında GitHub'dan alıyor. GitHub erişilemezse kayıtlı depo listesi gösteriliyor. LinkedIn'de seçilen gönderiler bağlantı olarak ekleniyor.
 
-Açık temada kırık beyaz, koyu temada grafit zemin kullanılıyor. Yeşil ana vurgu rengi. Projelerin mavi, şeftali ve mor vurguları var. Ana sayfada giriş animasyonu ve yavaş ışık hareketi, proje kartlarında fareyle üzerine gelince geçiş var. İşletim sisteminin hareketi azaltma tercihi animasyonları kapatıyor.
+Renk paleti 2026-12-11'de değişti (aşağıdaki "Tasarım yenileme" bölümüne bak). Projelerin mavi, şeftali ve mor vurguları var. Ana sayfada giriş animasyonu ve yavaş ışık hareketi, proje kartlarında fareyle üzerine gelince geçiş var. İşletim sisteminin hareketi azaltma tercihi animasyonları kapatıyor.
 
 Ana sayfa ve Projeler listesindeki kartlar, üç projenin herkese açık açılış ekranlarını gösteriyor. 1440 × 900 WebP önizlemeler orijinal oranıyla daha küçük boyutta sunuluyor.
 
@@ -62,6 +62,26 @@ Mobil ölçümde Projeler ve Ders Çınarı detayının ilk görselleri sayfanı
 Geliştirme zincirinde `cross-spawn` 7.1.2, `typescript-eslint` 8.75.0 ve onun `minimatch` sürümü 11.0.11'e güncellendi. Tailwind Typography'nin sabitlediği `postcss-selector-parser` için 6.1.5 override'ı eklendi. Çevrimiçi `npm audit` 1 kritik ve 9 orta seviye kayıttan 0'a indi. Lint, statik build ve örnek yazının keşfedilebilir sayfalardan çıkarıldığına ilişkin çıktı kontrolleri geçti.
 
 Altyapı sürümü Blok 2, 3 ve 4 çalışmalarını kapsıyor. Yusuf, CV ve yazılar gelmeden önce testleri geçen altyapı sürümünün `main` üzerinden dağıtılmasını istedi. Portfolyo, vaka ve iki yazı hazır olduğunda paylaşılacak.
+
+### Tasarım yenileme (2026-12-11)
+
+Beğenilen bir portfolyo sitesinden yalnızca tasarım fikri alındı, kod ve görsel kopyalanmadı.
+
+**Biten:**
+- Yeşil vurgu kaldırıldı. Açık tema krem + sarı, koyu tema lacivert + amber. Varsayılan tema açık (`enableSystem` kapalı).
+- Sarı yalnızca zeminde kullanılır. Metin vurgusu için `--accent-text` token'ı var (kontrast).
+- Butonlar kalın kenarlık ve sert gölge, hero grid çizgili ve sarı ışıklı.
+- Hizmetler (3 kart) ve Yetenekler (kategorili, `simple-icons` logolu) bölümleri eklendi. Marka renkleri `lib/technologies.ts`'de toplandı (ham renk kuralının ikinci istisnası, ilki `lib/og.tsx`). Siyah logolar `currentColor` kullanır.
+- `merhaba-dunya.mdx` test yazısı silindi.
+
+**Sıradaki:**
+1. Hero'ya "Ben kimim?" satırı (konum, eğitim). Fotoğraf Yusuf'a bağlı.
+2. Sağ kolon (Güncellemeler) boşluğu.
+3. Sanity'deki "Blog yayın testi" yazısını Yusuf siler. `ornek-*` MDX'leri gerçek yazılar gelince silinir.
+
+**Fikir (sonraya):**
+- `/projeler` sayfasında tüm public GitHub repoları, ana sayfada elle seçilmiş projeler.
+- GitHub katkı takvimi ve yıllık katkı sayısı: GraphQL `contributionsCollection`, token gerekir (`read:user`, Vercel env, repoya girmez). Token yoksa ya da hata olursa bölüm gizlenir, build kırılmaz. Takvim kendi renklerimizle çizilir.
 
 ### Sıradaki işler
 
