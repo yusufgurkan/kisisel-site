@@ -12,11 +12,11 @@ export function renderOpenGraphImage(title: string, label: string) {
         flexDirection: "column",
         justifyContent: "center",
         padding: 80,
-        background: "#F7F7F4",
-        color: "#1C242E",
+        background: "#F7F5EF",
+        color: "#1A1A1A",
       }}
     >
-      <div style={{ fontSize: 36, color: "#217343" }}>{label}</div>
+      <div style={{ fontSize: 36, color: "#8A5A00" }}>{label}</div>
       <div
         style={{
           display: "block",
@@ -29,7 +29,7 @@ export function renderOpenGraphImage(title: string, label: string) {
       >
         {title}
       </div>
-      <div style={{ marginTop: 36, fontSize: 27, color: "#535D6B" }}>
+      <div style={{ marginTop: 36, fontSize: 27, color: "#5C574D" }}>
         {new URL(site.url).hostname}
       </div>
     </div>,

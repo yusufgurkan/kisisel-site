@@ -21,7 +21,7 @@ export function ThemeToggle() {
       type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label="Temayı değiştir"
-      className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-foreground hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-foreground hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
     >
       {mounted ? (
         isDark ? <SunIcon /> : <MoonIcon />

@@ -6,14 +6,15 @@
 
 /* Renk token'ları: bileşenlerde ham renk değil, bu isimler kullanılır. */
 :root {
-  --background: #f7f7f4;
-  --surface: #ffffff;
-  --foreground: #1c242e;
-  --muted: #535d6b;
-  --border: #dce1e7;
-  --accent: #217343;
-  --accent-soft: #e7f4ec;
-  --on-accent: #ffffff;
+  --background: #f7f5ef;
+  --surface: #fffdf8;
+  --foreground: #1a1a1a;
+  --muted: #5c574d;
+  --border: #ddd8cb;
+  --accent: #fbcb0a;
+  --accent-soft: #fbefb8;
+  --accent-text: #8a5a00;
+  --on-accent: #1a1a1a;
   --blue: #275ec2;
   --peach: #a84a2c;
   --violet: #6e45b8;
@@ -22,14 +23,15 @@
 
 /* next-themes, seçilen temayı <html class="dark"> olarak yazar. */
 .dark {
-  --background: #111318;
-  --surface: #191d26;
-  --foreground: #f1f3f8;
-  --muted: #afb8c8;
-  --border: #333b49;
-  --accent: #88e9a9;
-  --accent-soft: #23372d;
-  --on-accent: #14211b;
+  --background: #1a1a2a;
+  --surface: #232336;
+  --foreground: #c9ceff;
+  --muted: #a4a9cf;
+  --border: #3a3a54;
+  --accent: #eab26a;
+  --accent-soft: #3b3127;
+  --accent-text: #eab26a;
+  --on-accent: #1a1a2a;
   --blue: #8eb8ff;
   --peach: #ffab82;
   --violet: #c8aaff;
@@ -44,6 +46,8 @@
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
   --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains-mono);
 }
@@ -60,10 +64,11 @@ body {
     max-width: 100%;
     align-items: center;
     gap: 0.5rem;
-    border: 1px solid var(--border);
-    border-radius: 0.5rem;
-    padding: 0.5rem 0.75rem;
+    border: 2px solid var(--foreground);
+    border-radius: 999px;
+    padding: 0.5rem 1.1rem;
     background: var(--surface);
+    box-shadow: 3px 3px 0 var(--foreground);
     color: var(--foreground);
     font-size: 0.875rem;
     font-weight: 600;
@@ -71,23 +76,22 @@ body {
   }
 
   .action-link:hover {
-    border-color: var(--section-accent, var(--accent));
-    color: var(--section-accent, var(--accent));
+    background: var(--accent-soft);
+    box-shadow: 1px 1px 0 var(--foreground);
+    translate: 2px 2px;
   }
 
   .action-link-primary {
-    border-color: var(--accent);
     background: var(--accent);
     color: var(--on-accent);
   }
 
   .action-link-primary:hover {
-    background: color-mix(in srgb, var(--accent) 88%, var(--foreground));
-    color: var(--on-accent);
+    background: var(--accent);
   }
 
   .title-link {
-    color: var(--section-accent, var(--accent));
+    color: var(--section-accent, var(--accent-text));
     font-weight: 600;
     text-underline-offset: 0.2em;
   }
@@ -109,11 +113,11 @@ body {
   .nav-link:hover,
   .nav-link[aria-current] {
     background: var(--accent-soft);
-    color: var(--accent);
+    color: var(--foreground);
   }
 
   :is(.action-link, .title-link, .nav-link):focus-visible {
-    outline: 2px solid var(--section-accent, var(--accent));
+    outline: 2px solid var(--section-accent, var(--foreground));
     outline-offset: 2px;
   }
 
@@ -130,22 +134,13 @@ body {
   }
 
   .profile-hero {
-    --surface: #202a3b;
-    --foreground: #f5f8ff;
-    --muted: #d4dceb;
-    --border: #4f5b73;
-    --accent: #88e9a9;
-    --on-accent: #14211b;
-    --hero-blue: #659bff;
-    --hero-violet: #b080f5;
-    --hero-peach: #ffb28d;
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    border: 1px solid #323d58;
+    border: 1px solid var(--border);
     border-radius: 1.25rem;
     padding: clamp(1.25rem, 4vw, 2.5rem);
-    background: radial-gradient(ellipse at 88% 50%, #283451, transparent 72%), #131927;
+    background: var(--surface);
     color: var(--foreground);
   }
 
@@ -159,28 +154,25 @@ body {
 
   .profile-hero::before {
     inset: 0;
-    background: radial-gradient(circle, #adbfed55 1px, transparent 1px) 0 0 / 20px 20px;
-    mask-image: linear-gradient(to right, transparent 22%, #000);
+    background:
+      linear-gradient(to right, color-mix(in srgb, var(--foreground) 8%, transparent) 1px, transparent 1px) 0 0 / 40px 40px,
+      linear-gradient(to bottom, color-mix(in srgb, var(--foreground) 8%, transparent) 1px, transparent 1px) 0 0 / 40px 40px;
+    mask-image: linear-gradient(to right, transparent 15%, #000);
   }
 
   .profile-hero::after {
-    top: -1.5rem;
-    right: -1.5rem;
+    top: -3rem;
+    right: -3rem;
     width: clamp(14rem, 31vw, 25rem);
     aspect-ratio: 1;
     border-radius: 50%;
-    background: conic-gradient(from 30deg, var(--hero-blue), var(--hero-violet), var(--hero-peach), var(--accent), var(--hero-blue));
-    mask-image: radial-gradient(transparent 35%, #0007 43%, #000 48%, #0007 53%, transparent 67%);
-    opacity: 0.72;
-    transform: rotate(-24deg) scaleY(0.67);
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 55%, transparent), transparent 68%);
   }
 
   .profile-hero h1 {
-    width: fit-content;
-    max-width: 100%;
-    background: linear-gradient(105deg, var(--foreground) 40%, var(--accent));
-    background-clip: text;
-    color: transparent;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
   }
 
   .project-card {
@@ -226,7 +218,7 @@ body {
     .profile-hero::after {
       top: -3.25rem;
       right: -5.25rem;
-      opacity: 0.42;
+      opacity: 0.6;
     }
   }
 
@@ -254,7 +246,7 @@ body {
     }
 
     .action-link {
-      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+      transition: background-color 180ms ease, box-shadow 180ms ease, translate 180ms ease;
     }
   }
 
@@ -281,13 +273,7 @@ body {
 
 @keyframes hero-drift {
   to {
-    transform: translate(-0.7rem, 0.85rem) rotate(8deg) scaleY(0.73);
-  }
-}
-
-@media (forced-colors: active) {
-  .profile-hero h1 {
-    color: CanvasText;
+    transform: translate(-0.7rem, 0.85rem) scale(1.08);
   }
 }
 
@@ -295,7 +281,7 @@ body {
   --tw-prose-body: var(--foreground);
   --tw-prose-headings: var(--foreground);
   --tw-prose-lead: var(--muted);
-  --tw-prose-links: var(--accent);
+  --tw-prose-links: var(--accent-text);
   --tw-prose-bold: var(--foreground);
   --tw-prose-counters: var(--muted);
   --tw-prose-bullets: var(--muted);
@@ -314,7 +300,7 @@ body {
   border-radius: 0.2em;
   padding-inline: 0.15em;
   background: var(--accent-soft);
-  text-decoration-color: color-mix(in srgb, var(--accent) 65%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--accent-text) 65%, transparent);
   text-underline-offset: 0.2em;
 
   &:hover {
@@ -322,7 +308,7 @@ body {
   }
 
   &:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--foreground);
     outline-offset: 2px;
   }
 }

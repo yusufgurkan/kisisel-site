@@ -31,7 +31,7 @@ export default async function Home() {
         <div className="min-w-0 space-y-8">
           <header className="profile-hero space-y-5">
             <div className="space-y-3">
-              <p className="text-sm font-semibold text-accent">Web geliştirici</p>
+              <p className="text-sm font-semibold text-accent-text">Web geliştirici</p>
               <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">{site.name}</h1>
               <p className="max-w-[43ch] text-base leading-7 text-muted sm:text-lg">
                 {introduction ?? site.profile.introduction}

@@ -21,7 +21,7 @@ export function Header() {
   return (
     <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 border-b border-border px-4 py-3 sm:px-6 lg:sticky lg:top-0 lg:flex lg:min-h-dvh lg:max-h-dvh lg:flex-col lg:items-stretch lg:gap-8 lg:self-start lg:overflow-y-auto lg:border-r lg:border-b-0 lg:pt-8 lg:pr-4 lg:pb-6 lg:pl-1">
       <Link href="/" className="nav-link gap-2.5 pl-0">
-        <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-lg bg-accent-soft font-mono text-xs font-semibold text-accent">
+        <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-lg border-2 border-foreground bg-accent font-mono text-xs font-semibold text-on-accent">
           YG
         </span>
         <span className="text-sm font-semibold text-foreground">
