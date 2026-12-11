@@ -19,14 +19,21 @@ export const site = {
       "Mersin Üniversitesi Bilişim Sistemleri ve Teknolojileri bölümünden 2026'da mezun oldum.",
     experience:
       "Kocaeli Büyükşehir ve Kandıra belediyelerinde staj yaparak web uygulaması geliştirme, ağ yapılandırma ve hata ayıklama deneyimi kazandım.",
-    technologies: [
-      "JavaScript",
-      "TypeScript",
-      "React",
-      "Next.js",
-      "Python",
-      "PostgreSQL",
-      "Supabase",
+    services: [
+      {
+        title: "Tanıtım ve katalog siteleri",
+        description:
+          "Küçük işletmeler için mobil uyumlu, hızlı ve arama motorunda bulunabilir web siteleri.",
+      },
+      {
+        title: "Yönetim panelli uygulamalar",
+        description:
+          "Kayıt tutma, form mesajı takibi ve müşteriyle paylaşılan sayfalar içeren web uygulamaları.",
+      },
+      {
+        title: "Fikirden yayına",
+        description: "Tasarım, geliştirme, yayına alma ve sonrasında bakım: süreci baştan sona yürütürüm.",
+      },
     ],
   },
   profileLinks,

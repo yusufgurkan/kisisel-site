@@ -1,3 +1,4 @@
+import { SkillGroups } from "@/components/home/skill-groups";
 import { Container } from "@/components/layout/container";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -35,16 +36,7 @@ export default function AboutPage() {
         <h2 id="teknolojiler" className="text-xl font-semibold">
           Teknolojiler
         </h2>
-        <ul className="flex flex-wrap gap-2 font-mono text-sm text-muted">
-          {profile.technologies.map((technology) => (
-            <li
-              key={technology}
-              className="rounded-md border border-border bg-surface px-2.5 py-1"
-            >
-              {technology}
-            </li>
-          ))}
-        </ul>
+        <SkillGroups />
       </section>
 
       {profileLinks.emailHref && (

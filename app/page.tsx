@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Services } from "@/components/home/services";
+import { SkillGroups } from "@/components/home/skill-groups";
 import { ActivityPanel } from "@/components/layout/activity-panel";
 import { ProjectCard } from "@/components/projects/project-card";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -82,6 +84,16 @@ export default async function Home() {
                 </li>
               ))}
             </ul>
+          </section>
+
+          <section className="space-y-4" aria-labelledby="hizmetler">
+            <h2 id="hizmetler" className="text-xl font-semibold tracking-tight">Hizmetler</h2>
+            <Services />
+          </section>
+
+          <section className="space-y-4" aria-labelledby="yetenekler">
+            <h2 id="yetenekler" className="text-xl font-semibold tracking-tight">Yetenekler</h2>
+            <SkillGroups />
           </section>
         </div>
         <ActivityPanel />
