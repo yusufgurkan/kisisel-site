@@ -29,12 +29,10 @@ export default function ProjectsPage() {
                 </div>
                 <p className="text-muted">{description}</p>
                 <p className="font-mono text-sm text-muted">{technologies}</p>
-                {url && (
-                  <a href={url} className="action-link">
-                    <span><span className="sr-only">{name} </span>Siteyi ziyaret et</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                )}
+                <a href={url} className="action-link">
+                  <span><span className="sr-only">{name} </span>Siteyi ziyaret et</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
               </div>
             </ProjectCard>
           </li>

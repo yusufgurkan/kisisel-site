@@ -13,7 +13,7 @@ type Project = {
   description: string;
   overview?: string;
   technologies: string;
-  url?: string;
+  url: string;
   image: ProjectImage;
   tone: ProjectTone;
   status?: string;
@@ -62,6 +62,7 @@ export const projects: readonly Project[] = [
     overview:
       "Servis, araçta yapılan işlemleri ve bir sonraki bakımın tarih veya kilometre hedefini kaydedebiliyor. Müşteri, servis tarafından paylaşılan bağlantıdan aracının geçmişini ve bakım bilgilerini görebiliyor.",
     technologies: "React · Vite · Supabase",
+    url: "https://zirvesanayi.vercel.app",
     tone: "violet",
     image: {
       src: "/projeler/kartlar/zirve-sanayi.webp",
