@@ -22,6 +22,7 @@ Yusuf bu projeyi yaparken öğreniyor.
 - Tailwind CSS v4: `next.config.ts` içinde `@tailwindcss/turbopack` loader'ı ile yükleniyor, PostCSS config yok. Yanında `@tailwindcss/typography`.
 - MDX: `@next/mdx` + `remark-frontmatter` · Frontmatter: `gray-matter` + `zod` · Kod renklendirme: `rehype-pretty-code`
 - Dark mode: `next-themes`
+- Teknoloji logoları: `simple-icons` (marka SVG yolları ve renkleri, `lib/technologies.ts`)
 - Hosting: Vercel Hobby, GitHub entegrasyonu (static export, çıktı: `out/`). Cloudflare Pages denendi ama `*.pages.dev` Türkiye'de engelli (PLAN.md R9). Kod platformdan bağımsız kalsın, Vercel'e özel özellik kullanma.
 - Ders Çınarı Next.js değil, Vite + React (Cloudflare Pages'te, kendi domain'iyle). İki projeyi karıştırma.
 - Cache Components ve React Compiler bilinçli olarak **kapalı**.
@@ -43,13 +44,14 @@ Yusuf bu projeyi yaparken öğreniyor.
 - ⚠️ `opengraph-image.tsx` uzantısız dosya üretiyor ve Vercel bunu `application/octet-stream` olarak sunuyor (ölçüldü). Blok 4'ten itibaren OG görselleri `og.png/route.tsx` ile üretilir (bkz. PLAN.md R8). `.html`'li adresler Vercel'de 404 döner, link verirken hep uzantısız adres kullan.
 - `opengraph-image.tsx` da bir route handler sayılır, `export const dynamic = 'force-static'` şart (doğrulandı). `sitemap.ts` ve `robots.ts` için Blok 4'te kontrol edilecek.
 - Dinamik segmentteki (`[slug]`) `opengraph-image.tsx`, aynı klasördeki `page.tsx`'in `generateStaticParams`'ını kullanamıyor, kendi fonksiyonu olmalı (doğrulandı). İkisi de slug listesini aynı yerden almalı (`lib/content.ts`).
-- OG görsellerinde Satori CSS değişkenlerini okuyamadığı için hex renk kullanmak, "ham renk yok" kuralının tek istisnası. Bu renkler `lib/og.tsx`'te toplanır.
+- OG görsellerinde Satori CSS değişkenlerini okuyamadığı için hex renk kullanmak, "ham renk yok" kuralının tek istisnası. Bu renkler `lib/og.tsx`'te toplanır. İkinci istisna: teknoloji logolarının marka renkleri, `lib/technologies.ts`'te toplanır. Siyah logolar (Next.js, Vercel, GitHub) hex yerine `currentColor` kullanır.
 
 ## Klasör yapısı
 - `app/`: rotalar
 - `components/layout`, `components/ui`, `components/mdx`
 - `content/blog/*.mdx`, `content/projects/*.mdx`
-- `lib/`: `site.ts`, `content.ts`, `seo.ts`, `og.tsx`
+- `components/home`: ana sayfa bölümleri (hizmetler, yetenekler)
+- `lib/`: `site.ts`, `content.ts`, `seo.ts`, `og.tsx`, `technologies.ts`
 - `public/`
 - Site URL'si, isim ve sosyal linkler **sadece** `lib/site.ts`'de durur.
 
@@ -65,6 +67,7 @@ Yusuf bu projeyi yaparken öğreniyor.
 
 ## Stil
 - Ham renk kullanma (hex kodu ya da `text-green-700` gibi sınıflar). Sadece `app/globals.css`'deki token'lar.
+- Palet sıcak: açık tema krem + sarı, koyu tema lacivert + amber, varsayılan tema açık. Sarı yalnızca zeminde kullanılır, metin vurgusu için `text-accent-text` (sarı metin krem üstünde AA geçmez).
 - Fontlarda `latin-ext` subset'i şart (ş, ğ, İ, ı).
 - UI metinleri Türkçe. Kod (değişken, bileşen, dosya adları) İngilizce.
 - `"use client"` sadece gerektiğinde ve gerekçesiyle.
