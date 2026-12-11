@@ -41,9 +41,11 @@ export default async function ProjectPage({ params }: PageProps<"/projeler/[slug
           {project.status && <p className="text-sm text-muted">{project.status}</p>}
           <p className="text-muted">{project.description}</p>
           <p className="font-mono text-sm text-muted">{project.technologies}</p>
-          <a href={project.url} className="action-link">
-            {project.name} sitesini ziyaret et <span aria-hidden="true">↗</span>
-          </a>
+          {project.url && (
+            <a href={project.url} className="action-link">
+              {project.name} sitesini ziyaret et <span aria-hidden="true">↗</span>
+            </a>
+          )}
         </header>
         {slug === dersCinari.slug && (
           <div className="prose blog-prose max-w-none">
