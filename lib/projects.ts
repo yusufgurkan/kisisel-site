@@ -33,8 +33,8 @@ export const dersCinari = {
   image: {
     src: "/projeler/kartlar/ders-cinari.webp",
     alt: "Ders Çınarı açılış sayfasında çalışma programı tanıtımı ve başlama düğmeleri",
-    width: 1440,
-    height: 900,
+    width: 1360,
+    height: 850,
   },
 } satisfies Project;
 
@@ -56,17 +56,17 @@ export const projects: readonly Project[] = [
     image: {
       src: "/projeler/kartlar/gurkan-mobilya.webp",
       alt: "Gürkan Mobilya açılış sayfasında koyu fonda beyaz gardırop",
-      width: 1440,
-      height: 900,
+      width: 1360,
+      height: 850,
     },
   },
   {
     slug: "zirve-sanayi",
-    name: "Zırve Sanayi",
+    name: "Zirve Sanayi",
     category: "Servis yönetimi",
     description: "Usta plakayla aracın geçmişini buluyor, yapılan işleri kaydediyor ve bir sonraki bakım bilgisini araç sahibiyle paylaşıyor.",
     sections: [
-      { title: "Bu araç son gelişinde ne yaptırmıştı?", text: "Zırve Sanayi’de servis kaydını plaka üzerinden başlattım. Usta aracı bulduğunda, önceki ziyaretlerde hangi işlemlerin yapıldığını görebiliyor. Böylece yeni kaydı açarken eski bakım bilgileri de elinin altında." },
+      { title: "Bu araç son gelişinde ne yaptırmıştı?", text: "Zirve Sanayi’de servis kaydını plaka üzerinden başlattım. Usta aracı bulduğunda, önceki ziyaretlerde hangi işlemlerin yapıldığını görebiliyor. Böylece yeni kaydı açarken eski bakım bilgileri de elinin altında." },
       { title: "Yapılan iş ve bekleyen iş", text: "Örneğin yağ değişmiş ama arka balataların değişimi ertelenmiş olabilir. Yağ değişimini tamamlanan işlere, balatalarla ilgili bulguyu ise takip listesine ayırdım. Araç tekrar geldiğinde usta hangi konunun açık kaldığını görebiliyor." },
       { title: "Araç sahibi ne görüyor?", text: "Servis bir sonraki bakım için tarih veya kilometre hedefi belirleyebiliyor. Araç sahibi, kendisine gönderilen bağlantıyı açarak bakım geçmişini ve sıradaki bakım bilgisini görebiliyor." },
     ],
@@ -75,9 +75,9 @@ export const projects: readonly Project[] = [
     tone: "violet",
     image: {
       src: "/projeler/kartlar/zirve-sanayi.webp",
-      alt: "Zırve Sanayi açılış sayfasında servis geçmişi tanıtımı ve telefon önizlemesi",
-      width: 1440,
-      height: 900,
+      alt: "Zirve Sanayi açılış sayfasında servis geçmişi tanıtımı ve telefon önizlemesi",
+      width: 1360,
+      height: 850,
     },
     status: "Geliştirme aşamasında",
   },

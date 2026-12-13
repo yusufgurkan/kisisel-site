@@ -33,7 +33,13 @@ export default async function ProjectPage({ params }: PageProps<"/projeler/[slug
   const screens = slug === dersCinari.slug ? [
     { src: "/projeler/ders-cinari/haftalik-plan.webp", width: 960, height: 1177, alt: "Haftalık çalışma saatleri ve örnek ders planı" },
     { src: "/projeler/ders-cinari/mobil-ders-kartlari.webp", width: 640, height: 2051, alt: "Mobilde sınav tarihleri ve konu takibi" },
-  ] : [project.image];
+  ] : slug === "gurkan-mobilya" ? [
+    { src: "/projeler/kartlar/katalog.webp", width: 1360, height: 850, alt: "Katalogda adalı mutfak ve kategori filtreleri" },
+    { src: "/projeler/kartlar/mutfak.webp", width: 1360, height: 850, alt: "Mutfak planlayıcısında yerleşim seçimi" },
+  ] : [
+    { src: "/projeler/kartlar/servis.webp", width: 1360, height: 548, alt: "Servis kaydından araç karnesine giden adımlar" },
+    { src: "/projeler/kartlar/arac-karnesi.webp", width: 1360, height: 599, alt: "Örnek araç karnesinde bakım takibi" },
+  ];
 
   return (
     <Container className="space-y-8 py-10">
@@ -45,7 +51,9 @@ export default async function ProjectPage({ params }: PageProps<"/projeler/[slug
           </p>
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{project.name}</h1>
           <p className="text-lg leading-8 text-muted">{project.description}</p>
-          <div className="overflow-hidden rounded-2xl"><ProjectArt project={project} /></div>
+          <a className={`tone-${project.tone} block overflow-hidden rounded-2xl`} href={project.image.src} target="_blank" rel="noopener noreferrer" aria-label="Kapak ekran görüntüsünü büyüt">
+            <ProjectArt project={project} />
+          </a>
           <div className="flex flex-wrap items-center justify-between gap-4">
             <p className="text-sm text-muted">{project.technologies}</p>
             <a href={project.url} className="action-link action-link-primary">
@@ -61,7 +69,7 @@ export default async function ProjectPage({ params }: PageProps<"/projeler/[slug
         </div>
         <section className="space-y-5">
           <h2 className="text-2xl font-bold">Ekran görüntüleri</h2>
-          <div className={screens.length > 1 ? "grid items-start gap-5 sm:grid-cols-[2fr_1fr]" : ""}>
+          <div className={slug === dersCinari.slug ? "grid items-start gap-5 sm:grid-cols-[2fr_1fr]" : "grid gap-7"}>
             {screens.map(screen => (
               <a href={screen.src} key={screen.src} target="_blank" rel="noopener noreferrer" className="group block space-y-2">
                 <Image {...screen} alt={screen.alt} className="h-auto w-full rounded-xl border border-border" />

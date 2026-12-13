@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   path: "/projeler",
   title: "Projeler",
-  description: "Ders Çınarı, Gürkan Mobilya ve Zırve Sanayi web projeleri.",
+  description: "Ders Çınarı, Gürkan Mobilya ve Zirve Sanayi web projeleri.",
 });
 
 export default function ProjectsPage() {
