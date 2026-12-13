@@ -22,7 +22,7 @@ const ContentSchema = z.object({
 
 type ContentMeta = z.infer<typeof ContentSchema>;
 
-type Post = {
+export type Post = {
   slug: string;
   meta: ContentMeta;
 } & ({ source: "mdx" } | { source: "sanity"; content: SanityPost });
@@ -53,7 +53,7 @@ const getAllPosts = cache(async () => {
 
   return [...posts.values()]
     .filter(({ meta }) => showExamples || !meta.previewOnly)
-    .sort((a, b) => b.meta.date.getTime() - a.meta.date.getTime());
+    .sort((a, b) => b.meta.date.getTime() - a.meta.date.getTime() || b.slug.localeCompare(a.slug));
 });
 
 function readMdxPost(slug: string): Post {

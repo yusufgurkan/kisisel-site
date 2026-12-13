@@ -1,3 +1,4 @@
+import { PostList } from "@/components/blog/post-list";
 import Link from "next/link";
 import { Services } from "@/components/home/services";
 import { SkillGroups } from "@/components/home/skill-groups";
@@ -84,6 +85,14 @@ export default async function Home() {
                 </li>
               ))}
             </ul>
+          </section>
+
+          <section className="space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-xl font-semibold">Son yazılar</h2>
+              <Link href="/blog" className="title-link text-sm">Tüm yazılar ↗</Link>
+            </div>
+            <PostList limit={3} />
           </section>
 
           <section className="space-y-4" aria-labelledby="hizmetler">

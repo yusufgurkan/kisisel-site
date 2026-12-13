@@ -324,3 +324,22 @@ body {
 .dark .blog-prose pre:is([data-theme], .shiki-themes) span {
   color: var(--shiki-dark, inherit);
 }
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reading-progress {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 60;
+      height: 3px;
+      background: var(--accent);
+      transform-origin: left;
+      animation: reading linear both;
+      animation-timeline: scroll();
+    }
+    @keyframes reading {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+  }
+}

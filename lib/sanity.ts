@@ -36,6 +36,8 @@ const SanityResultSchema = z.object({
       title: z.string().trim(),
       description: z.string().trim(),
       date: z.iso.date(),
+      category: z.string().nullish(),
+      project: z.string().nullish(),
       cover: ImageSchema.nullable(),
       body: z.array(BodyBlockSchema).min(1),
     })),
@@ -54,7 +56,7 @@ const imageFields = `
 const query = `{
   "introduction": *[_type == "homePage" && _id == "homePage"][0].introduction,
   "posts": *[_type == "post"] {
-    "slug": slug.current, title, description, date,
+    "slug": slug.current, title, description, date, category, project,
     "cover": cover { ${imageFields} },
     body[] { ..., _type == "image" => { ${imageFields} } }
   }

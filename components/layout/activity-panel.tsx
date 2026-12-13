@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { PostDate } from "@/components/blog/post-date";
-import { getListedPosts } from "@/lib/content";
+
 import { getRecentRepositories } from "@/lib/github";
 import { site } from "@/lib/site";
 
@@ -13,31 +12,12 @@ const linkedinPosts = [
 ];
 
 export async function ActivityPanel() {
-  const [posts, repositories] = await Promise.all([getListedPosts(), getRecentRepositories()]);
+  const repositories = await getRecentRepositories();
   const [github, linkedin] = site.social;
 
   return (
     <aside aria-labelledby="guncellemeler" className="activity-panel space-y-5 self-start rounded-xl border border-border bg-surface p-5 text-sm shadow-sm">
       <h2 id="guncellemeler" className="text-lg font-semibold tracking-tight">Güncellemeler</h2>
-
-      <section aria-labelledby="guncel-yazilar" className="tone-peach space-y-2">
-        <h3 id="guncel-yazilar" className="activity-source font-semibold">Son yazılar</h3>
-        {posts.length ? (
-          <ul className="space-y-2.5">
-            {posts.slice(0, 3).map(({ slug, meta }) => (
-              <li key={slug} className="space-y-0.5">
-                <Link href={`/blog/${slug}`} className="title-link">{meta.title}</Link>
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                  <PostDate date={meta.date} />
-                  {meta.previewOnly && <span className="text-muted">· Örnek</span>}
-                </div>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="text-muted">İlk yazılar yakında.</p>
-        )}
-      </section>
 
       <section aria-labelledby="guncel-github" className="tone-violet space-y-2 border-t border-border pt-4">
         <h3 id="guncel-github" className="activity-source font-semibold">

@@ -74,6 +74,15 @@ export const post = defineType({
       options: { dateFormat: "DD.MM.YYYY" },
       validation: (rule) => rule.required(),
     }),
+    defineField({ name: "category", title: "Kategori", type: "string" }),
+    defineField({
+      name: "project", title: "İlgili proje", type: "string",
+      options: { list: [
+        { title: "Ders Çınarı", value: "ders-cinari" },
+        { title: "Zırve Sanayi", value: "zirve-sanayi" },
+        { title: "Gürkan Mobilya", value: "gurkan-mobilya" },
+      ] },
+    }),
     defineField({ name: "cover", title: "Kapak görseli", type: "image", fields: imageFields }),
     defineField({
       name: "body",
