@@ -31,8 +31,8 @@ export default async function ProjectPage({ params }: PageProps<"/projeler/[slug
   if (!project) notFound();
 
   const screens = slug === dersCinari.slug ? [
-    { src: "/projeler/ders-cinari/haftalik-plan.webp", width: 960, height: 1177, alt: "Haftalık çalışma saatleri ve örnek ders planı" },
-    { src: "/projeler/ders-cinari/mobil-ders-kartlari.webp", width: 640, height: 2051, alt: "Mobilde sınav tarihleri ve konu takibi" },
+    { src: "/projeler/ders-cinari/ozellikler.webp", width: 1280, height: 877, alt: "Ders Çınarı’nda planlama, odak modu ve ilerleme takibi" },
+    { src: "/projeler/ders-cinari/yks.webp", width: 704, height: 829, alt: "Örnek YKS programında derslerin günlere göre dağılımı" },
   ] : slug === "gurkan-mobilya" ? [
     { src: "/projeler/kartlar/katalog.webp", width: 1360, height: 850, alt: "Katalogda adalı mutfak ve kategori filtreleri" },
     { src: "/projeler/kartlar/mutfak.webp", width: 1360, height: 850, alt: "Mutfak planlayıcısında yerleşim seçimi" },
@@ -69,7 +69,7 @@ export default async function ProjectPage({ params }: PageProps<"/projeler/[slug
         </div>
         <section className="space-y-5">
           <h2 className="text-2xl font-bold">Ekran görüntüleri</h2>
-          <div className={slug === dersCinari.slug ? "grid items-start gap-5 sm:grid-cols-[2fr_1fr]" : "grid gap-7"}>
+          <div className="grid gap-7">
             {screens.map(screen => (
               <a href={screen.src} key={screen.src} target="_blank" rel="noopener noreferrer" className="group block space-y-2">
                 <Image {...screen} alt={screen.alt} className="h-auto w-full rounded-xl border border-border" />
