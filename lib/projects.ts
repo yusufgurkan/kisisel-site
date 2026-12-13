@@ -7,11 +7,12 @@ export type ProjectImage = {
 
 export type ProjectTone = "blue" | "peach" | "violet";
 
-type Project = {
+export type Project = {
   slug: string;
   name: string;
   description: string;
-  overview?: string;
+  category: string;
+  sections: { title: string; text: string }[];
   technologies: string;
   url: string;
   image: ProjectImage;
@@ -22,8 +23,10 @@ type Project = {
 export const dersCinari = {
   slug: "ders-cinari",
   name: "Ders Çınarı",
-  description:
-    "Öğrencinin sınav tarihlerine ve müsait günlerine göre genetik algoritmayla haftalık çalışma planı çıkaran, gerçek kullanıcılara açık bir web uygulaması.",
+  category: "Eğitim",
+  description: "Öğrenci sınav tarihlerini ve boş saatlerini giriyor. Ders Çınarı haftalık planı hazırlıyor ve o gün çalışılacak konuları gösteriyor.",
+  sections: [
+  ],
   technologies: "React · Vite · Supabase · Cloudflare Pages",
   url: "https://derscinari.com",
   tone: "blue",
@@ -40,10 +43,13 @@ export const projects: readonly Project[] = [
   {
     slug: "gurkan-mobilya",
     name: "Gürkan Mobilya",
-    description:
-      "Özel ölçü mutfak, gardırop ve mobilya projelerini sergileyen bir web kataloğu.",
-    overview:
-      "Ziyaretçiler kataloğu kategoriye göre filtreleyip proje fotoğraflarını inceleyebiliyor ve iletişim formu ya da WhatsApp üzerinden firmaya ulaşabiliyor. Firma, yönetim panelinden kataloğa yeni projeler ekleyip form mesajlarını takip edebiliyor.",
+    category: "Ürün kataloğu",
+    description: "Özel ölçü mobilya yaptırmak isteyenler, tamamlanmış işleri inceleyip doğrudan atölyeye ulaşabiliyor.",
+    sections: [
+      { title: "Bir gardırop arayan ziyaretçi nereden başlar?", text: "Gürkan Mobilya için hazırladığım katalogda ziyaretçi, mutfak ve gardırop gibi kategoriler arasından seçim yapabiliyor. Böylece aradığı modele ulaşmak için tüm fotoğrafları tek tek gezmesi gerekmiyor." },
+      { title: "Fotoğraftan görüşmeye", text: "Beğendiği işi bulan ziyaretçi WhatsApp üzerinden atölyeye yazabiliyor. Ölçüleri ve istediği detayları siteden iletmek isteyenler için bir iletişim formu da ekledim." },
+      { title: "Atölye yeni bir işi teslim ettiğinde", text: "Kataloğu güncellemek için işletmeye bir yönetim paneli hazırladım. Ekip yeni projeleri kendisi ekleyebiliyor ve formdan gelen mesajları aynı panelde takip edebiliyor." },
+    ],
     technologies: "Next.js · React · Tailwind CSS · Supabase",
     url: "https://gurkan-mobilya.vercel.app",
     tone: "peach",
@@ -57,10 +63,13 @@ export const projects: readonly Project[] = [
   {
     slug: "zirve-sanayi",
     name: "Zırve Sanayi",
-    description:
-      "Oto servisleri için araç geçmişini ve bakım kayıtlarını bir araya getiren web uygulaması.",
-    overview:
-      "Servis, araçta yapılan işlemleri ve bir sonraki bakımın tarih veya kilometre hedefini kaydedebiliyor. Müşteri, servis tarafından paylaşılan bağlantıdan aracının geçmişini ve bakım bilgilerini görebiliyor.",
+    category: "Servis yönetimi",
+    description: "Usta plakayla aracın geçmişini buluyor, yapılan işleri kaydediyor ve bir sonraki bakım bilgisini araç sahibiyle paylaşıyor.",
+    sections: [
+      { title: "Bu araç son gelişinde ne yaptırmıştı?", text: "Zırve Sanayi’de servis kaydını plaka üzerinden başlattım. Usta aracı bulduğunda, önceki ziyaretlerde hangi işlemlerin yapıldığını görebiliyor. Böylece yeni kaydı açarken eski bakım bilgileri de elinin altında." },
+      { title: "Yapılan iş ve bekleyen iş", text: "Örneğin yağ değişmiş ama arka balataların değişimi ertelenmiş olabilir. Yağ değişimini tamamlanan işlere, balatalarla ilgili bulguyu ise takip listesine ayırdım. Araç tekrar geldiğinde usta hangi konunun açık kaldığını görebiliyor." },
+      { title: "Araç sahibi ne görüyor?", text: "Servis bir sonraki bakım için tarih veya kilometre hedefi belirleyebiliyor. Araç sahibi, kendisine gönderilen bağlantıyı açarak bakım geçmişini ve sıradaki bakım bilgisini görebiliyor." },
+    ],
     technologies: "React · Vite · Supabase",
     url: "https://zirvesanayi.vercel.app",
     tone: "violet",

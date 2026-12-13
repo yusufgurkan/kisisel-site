@@ -1,48 +1,25 @@
-import Image from "next/image";
-import type { ReactNode } from "react";
-import { Card } from "@/components/ui/card";
-import type { ProjectImage, ProjectTone } from "@/lib/projects";
+import Link from "next/link";
+import type { Project } from "@/lib/projects";
+import { ProjectArt } from "./project-art";
 
-const styles = {
-  row: {
-    card: "grid items-center gap-4 sm:grid-cols-[minmax(0,1fr)_16rem] sm:gap-6",
-    preview: "w-full max-w-64",
-  },
-  tile: {
-    card: "flex h-full flex-col gap-4",
-    preview: "order-first w-full max-w-60",
-  },
-};
-
-export function ProjectCard({
-  children,
-  image,
-  tone,
-  prioritizeImage = false,
-  variant = "row",
-}: {
-  children: ReactNode;
-  image: ProjectImage;
-  tone: ProjectTone;
-  prioritizeImage?: boolean;
-  variant?: keyof typeof styles;
+export function ProjectCard({ project, tile = false, home = false }: {
+  project: Project;
+  tile?: boolean;
+  home?: boolean;
 }) {
-  const style = styles[variant];
-
+  const Heading = home ? "h3" : "h2";
   return (
-    <Card className={`project-card tone-${tone} ${style.card}`}>
-      <div>{children}</div>
-      <div className={`project-preview ${style.preview}`}>
-        <Image
-          src={image.src}
-          alt={image.alt}
-          width={image.width}
-          height={image.height}
-          loading={prioritizeImage ? "eager" : "lazy"}
-          fetchPriority={prioritizeImage ? "high" : undefined}
-          className="block h-auto w-full"
-        />
-      </div>
-    </Card>
+    <article className={`project-card tone-${project.tone} h-full overflow-hidden rounded-2xl border border-border bg-surface`}>
+      <Link href={`/projeler/${project.slug}`} className={`group grid h-full ${tile ? "grid-rows-[auto_1fr]" : "sm:grid-cols-[42%_1fr]"}`}>
+        <ProjectArt project={project} />
+        <div className="flex flex-col items-start gap-2 p-5 sm:p-6">
+          <p className="text-sm font-semibold text-accent-text">{project.category}</p>
+          <Heading className="text-2xl font-bold tracking-tight">{project.name}</Heading>
+          <p className="mb-2 leading-6 text-muted">{project.description}</p>
+          {!home && <p className="mb-2 text-sm text-muted">{project.technologies}</p>}
+          <span className="mt-auto text-sm font-semibold group-hover:underline">Projeyi incele ↗</span>
+        </div>
+      </Link>
+    </article>
   );
 }

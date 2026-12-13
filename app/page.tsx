@@ -59,36 +59,11 @@ export default async function Home() {
               <h2 id="projeler" className="text-2xl font-bold tracking-tight">Seçili projeler</h2>
               <Link href="/projeler" className="title-link text-sm">Tüm projeler ↗</Link>
             </div>
-            <ProjectCard image={dersCinari.image} tone={dersCinari.tone} prioritizeImage>
-              <div className="space-y-2.5">
-                <h3 className="text-xl font-semibold">{dersCinari.name}</h3>
-                <p className="text-muted">{dersCinari.description}</p>
-                <p className="font-mono text-sm text-muted">{dersCinari.technologies}</p>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                  <Link href={`/projeler/${dersCinari.slug}`} className="action-link">
-                    Vaka çalışmasını oku <span aria-hidden="true">→</span>
-                  </Link>
-                  <a href={dersCinari.url} target="_blank" rel="noopener noreferrer" className="title-link text-sm">
-                    Canlı uygulama <span aria-hidden="true">↗</span>
-                    <span className="sr-only"> (yeni sekmede açılır)</span>
-                  </a>
-                </div>
-              </div>
-            </ProjectCard>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {otherProjects.map(({ slug, name, description, status, image, tone }) => (
-                <li key={slug}>
-                  <ProjectCard image={image} tone={tone} variant="tile">
-                    <div className="space-y-2">
-                      <h3>
-                        <Link href={`/projeler/${slug}`} className="title-link">
-                          {name} <span aria-hidden="true">→</span>
-                        </Link>
-                      </h3>
-                      <p className="text-sm leading-6 text-muted">{description}</p>
-                      {status && <p className="text-sm font-medium text-muted">{status}</p>}
-                    </div>
-                  </ProjectCard>
+            <ProjectCard project={dersCinari} home />
+            <ul className="grid gap-4 sm:grid-cols-2">
+              {otherProjects.map(project => (
+                <li key={project.slug}>
+                  <ProjectCard project={project} tile home />
                 </li>
               ))}
             </ul>

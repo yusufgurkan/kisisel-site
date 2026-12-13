@@ -188,17 +188,6 @@ body {
     border-color: var(--section-accent);
   }
 
-  .project-preview {
-    overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--section-accent) 26%, var(--border));
-    border-radius: 0.65rem;
-    background: radial-gradient(
-      ellipse at 50% 0,
-      color-mix(in srgb, var(--section-accent) 22%, var(--surface)),
-      var(--background) 92%
-    );
-  }
-
   .activity-source {
     display: flex;
     align-items: center;
@@ -346,19 +335,4 @@ body {
 
 .activity-heading {
   background: color-mix(in srgb, var(--section-accent) 12%, var(--surface));
-}
-
-.home-projects .project-card {
-  border-radius: 1rem;
-}
-
-.home-projects li .project-preview {
-  max-width: none;
-  aspect-ratio: 16 / 10;
-}
-
-.home-projects li .project-preview img {
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
 }
