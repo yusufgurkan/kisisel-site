@@ -1,61 +1,66 @@
+import Link from "next/link";
 import { PostDate } from "@/components/blog/post-date";
-
+import { getDiscoverablePosts } from "@/lib/content";
 import { getRecentRepositories } from "@/lib/github";
+import { getSanityContent } from "@/lib/sanity";
 import { site } from "@/lib/site";
 
-const linkedinPosts = [
-  {
-    title: "Ders Çınarı nasıl ortaya çıktı?",
-    href: "https://tr.linkedin.com/posts/yusuf-gurkan_ders%C3%A7%C4%B1nar%C4%B1-edtech-e%C4%9Fitim-activity-7520877467839152128-gjnc",
-    date: "2026-10-27",
-  },
-];
+const firstPost = {
+  title: "Ders Çınarı nasıl ortaya çıktı?",
+  href: "https://tr.linkedin.com/posts/yusuf-gurkan_ders%C3%A7%C4%B1nar%C4%B1-edtech-e%C4%9Fitim-activity-7520877467839152128-gjnc",
+  date: "2026-10-27",
+};
 
 export async function ActivityPanel() {
-  const repositories = await getRecentRepositories();
+  const [posts, repositories, { linkedinPosts }] = await Promise.all([
+    getDiscoverablePosts(), getRecentRepositories(), getSanityContent(),
+  ]);
   const [github, linkedin] = site.social;
+  const groups = [
+    {
+      title: "Son yazılar", href: "/blog", tone: "tone-peach",
+      items: posts.map(({ slug, meta }) => ({
+        title: meta.title, href: `/blog/${slug}`, date: meta.date, language: null,
+      })),
+    },
+    {
+      title: "GitHub", href: github.href, tone: "tone-violet",
+      items: repositories.map(({ name, language, pushedAt }) => ({
+        title: name, href: `${github.href}/${name}`, date: new Date(pushedAt), language,
+      })),
+    },
+    {
+      title: "LinkedIn", href: linkedin.href, tone: "tone-blue",
+      items: [...(linkedinPosts ?? []), firstPost]
+        .filter((item, i, all) => all.findIndex(other => other.href.split("?")[0] === item.href.split("?")[0]) === i)
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .map(item => ({ ...item, date: new Date(item.date), language: null })),
+    },
+  ];
 
   return (
-    <aside aria-labelledby="guncellemeler" className="activity-panel space-y-5 self-start rounded-xl border border-border bg-surface p-5 text-sm shadow-sm">
-      <h2 id="guncellemeler" className="text-lg font-semibold tracking-tight">Güncellemeler</h2>
-
-      <section aria-labelledby="guncel-github" className="tone-violet space-y-2 border-t border-border pt-4">
-        <h3 id="guncel-github" className="activity-source font-semibold">
-          <a href={github.href} className="title-link">
-            GitHub <span aria-hidden="true">↗</span>
-          </a>
-        </h3>
-        {repositories.length > 0 && (
-          <ul className="space-y-2.5">
-            {repositories.map(({ name, language, pushedAt }) => (
-              <li key={name} className="space-y-0.5">
-                <a href={`${github.href}/${name}`} className="title-link wrap-anywhere">
-                  {name}
-                </a>
-                <div className="text-muted">
-                  {language} <span aria-hidden="true">·</span> <PostDate date={new Date(pushedAt)} />
-                </div>
+    <aside aria-labelledby="guncellemeler" className="activity-panel min-w-0 space-y-4 self-start text-sm">
+      <h2 id="guncellemeler" className="text-xl font-bold tracking-tight">Güncellemeler</h2>
+      {groups.map(({ title, href, tone, items }) => (
+        <section key={title} aria-label={title} className={`${tone} overflow-hidden rounded-2xl border border-border bg-surface`}>
+          <h3 className="activity-heading">
+            <Link href={href} className="activity-source title-link px-5 py-4 text-base font-bold">
+              {title}<span className="ml-auto" aria-hidden="true">↗</span>
+            </Link>
+          </h3>
+          <ul className="divide-y divide-border px-5">
+            {items.slice(0, 4).map(item => (
+              <li key={item.href}>
+                <Link className="group block space-y-1 py-4" href={item.href}>
+                  <span className="block font-semibold wrap-anywhere group-hover:underline">{item.title}</span>
+                  <span className="block text-muted">{item.language && `${item.language} · `}<PostDate date={item.date} /></span>
+                </Link>
               </li>
             ))}
           </ul>
-        )}
-      </section>
-
-      <section aria-labelledby="guncel-linkedin" className="tone-blue space-y-2 border-t border-border pt-4">
-        <h3 id="guncel-linkedin" className="activity-source font-semibold">
-          <a href={linkedin.href} className="title-link">
-            LinkedIn <span aria-hidden="true">↗</span>
-          </a>
-        </h3>
-        <ul className="space-y-2.5">
-          {linkedinPosts.map(({ title, href, date }) => (
-            <li key={href} className="space-y-0.5">
-              <a href={href} className="title-link">{title}</a>
-              <div><PostDate date={new Date(date)} /></div>
-            </li>
-          ))}
-        </ul>
-      </section>
+          {!items.length && <p className="p-5 text-muted">Henüz kayıt yok.</p>}
+        </section>
+      ))}
     </aside>
   );
 }

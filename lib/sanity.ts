@@ -30,8 +30,12 @@ const BodyBlockSchema = z.discriminatedUnion("_type", [
 
 const SanityResultSchema = z.object({
   result: z.object({
+    linkedinPosts: z.array(z.object({
+      title: z.string(), href: z.url({ protocol: /^https$/, hostname: /(^|\.)linkedin\.com$/ }), date: z.iso.date(),
+    })).nullish(),
     introduction: z.string().trim().min(1).nullable(),
     posts: z.array(z.object({
+      createdAt: z.string(),
       slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
       title: z.string().trim(),
       description: z.string().trim(),
@@ -54,9 +58,10 @@ const imageFields = `
 `;
 
 const query = `{
+  "linkedinPosts": *[_type == "homePage" && _id == "homePage"][0].linkedinPosts,
   "introduction": *[_type == "homePage" && _id == "homePage"][0].introduction,
   "posts": *[_type == "post"] {
-    "slug": slug.current, title, description, date, category, project,
+    "createdAt": _createdAt, "slug": slug.current, title, description, date, category, project,
     "cover": cover { ${imageFields} },
     body[] { ..., _type == "image" => { ${imageFields} } }
   }
@@ -64,7 +69,7 @@ const query = `{
 
 export const getSanityContent = cache(async () => {
   const projectId = process.env.SANITY_PROJECT_ID;
-  if (!projectId) return { introduction: null, posts: [] };
+  if (!projectId) return { linkedinPosts: null, introduction: null, posts: [] };
 
   const dataset = process.env.SANITY_DATASET ?? "production";
   if (!/^[a-z0-9]+$/.test(projectId) || !/^[a-z0-9_-]+$/.test(dataset)) {

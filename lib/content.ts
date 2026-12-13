@@ -53,7 +53,9 @@ const getAllPosts = cache(async () => {
 
   return [...posts.values()]
     .filter(({ meta }) => showExamples || !meta.previewOnly)
-    .sort((a, b) => b.meta.date.getTime() - a.meta.date.getTime() || b.slug.localeCompare(a.slug));
+    .sort((a, b) => b.meta.date.getTime() - a.meta.date.getTime() ||
+      (b.source === "sanity" ? b.content.createdAt : "").localeCompare(a.source === "sanity" ? a.content.createdAt : "") ||
+      b.slug.localeCompare(a.slug));
 });
 
 function readMdxPost(slug: string): Post {

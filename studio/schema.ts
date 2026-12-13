@@ -149,6 +149,20 @@ export const homePage = defineType({
   type: "document",
   fields: [
     defineField({
+      name: "linkedinPosts",
+      title: "LinkedIn paylaşımları",
+      description: "En yeni dört bağlantı güncellemeler panelinde görünür.",
+      type: "array",
+      of: [defineArrayMember({
+        type: "object",
+        fields: [
+          defineField({ name: "title", title: "Başlık", type: "string", validation: r => r.required() }),
+          defineField({ name: "href", title: "Gönderi bağlantısı", type: "url", validation: r => r.required().custom(v => !v || /^https:\/\/([a-z]+\.)?linkedin\.com\/(posts|feed\/update)\//i.test(v) || "LinkedIn gönderi bağlantısı gerekli." ) }),
+          defineField({ name: "date", title: "Paylaşım tarihi", type: "date", validation: r => r.required() }),
+        ],
+      })],
+    }),
+    defineField({
       name: "introduction",
       title: "Giriş metni",
       type: "text",

@@ -343,3 +343,22 @@ body {
     }
   }
 }
+
+.activity-heading {
+  background: color-mix(in srgb, var(--section-accent) 12%, var(--surface));
+}
+
+.home-projects .project-card {
+  border-radius: 1rem;
+}
+
+.home-projects li .project-preview {
+  max-width: none;
+  aspect-ratio: 16 / 10;
+}
+
+.home-projects li .project-preview img {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}

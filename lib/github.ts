@@ -11,9 +11,11 @@ const RepositorySchema = z.array(z.object({
 }));
 
 const repositorySnapshot = [
-  { name: "kisisel-site", language: "TypeScript", pushedAt: "2026-12-07T20:27:04Z" },
+  { name: "kisisel-site", language: "TypeScript", pushedAt: "2026-12-13T15:48:40Z" },
+  { name: "yusufgurkan", language: null, pushedAt: "2026-10-25T12:17:56Z" },
+  { name: "portfolio", language: null, pushedAt: "2026-10-25T12:17:54Z" },
   { name: "english-reader", language: "TypeScript", pushedAt: "2026-10-24T21:53:20Z" },
-  { name: "wildfireDetection", language: "Python", pushedAt: "2026-10-20T20:47:10Z" },
+
 ];
 
 export async function getRecentRepositories() {
@@ -33,9 +35,9 @@ export async function getRecentRepositories() {
     return result.data
       .filter((repo) => !repo.fork && !repo.archived && !repo.disabled)
       .flatMap(({ name, language, pushed_at }) =>
-        language && pushed_at ? [{ name, language, pushedAt: pushed_at }] : [],
+        pushed_at ? [{ name, language, pushedAt: pushed_at }] : [],
       )
-      .slice(0, 3);
+      .slice(0, 4);
   } catch {
     return repositorySnapshot;
   }
