@@ -108,23 +108,6 @@ const github = (repo: string): ProjectLink => ({
 
 export const projectGroups: readonly ProjectGroup[] = [
   {
-    title: "Mobil uygulamalar",
-    projects: [
-      {
-        name: "Ders Çınarı Mobil",
-        description: "Ders Çınarı’nın React Native ile geliştirilen mobil uygulaması. Kaynak kodu gizli.",
-        technologies: "Expo · React Native · TypeScript · Supabase",
-        links: [],
-      },
-      {
-        name: "English Reader",
-        description: "İngilizce kitap okuyarak kelime öğrenme uygulaması: reklamsız ve internetsiz çalışmayı hedefleyen Expo / React Native projesi (geliştiriliyor).",
-        technologies: "Expo · React Native · TypeScript",
-        links: [github("english-reader")],
-      },
-    ],
-  },
-  {
     title: "Okul projeleri",
     projects: [
       {

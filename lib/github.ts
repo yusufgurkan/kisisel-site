@@ -14,8 +14,6 @@ const repositorySnapshot = [
   { name: "kisisel-site", language: "TypeScript", pushedAt: "2026-12-13T15:48:40Z" },
   { name: "yusufgurkan", language: null, pushedAt: "2026-10-25T12:17:56Z" },
   { name: "portfolio", language: null, pushedAt: "2026-10-25T12:17:54Z" },
-  { name: "english-reader", language: "TypeScript", pushedAt: "2026-10-24T21:53:20Z" },
-
 ];
 
 export async function getRecentRepositories() {

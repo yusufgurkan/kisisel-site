@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   path: "/projeler",
   title: "Projeler",
-  description: "Web uygulamaları, mobil uygulamalar ve okul projeleri: Ders Çınarı, Gürkan Mobilya, Zirve Sanayi ve daha fazlası.",
+  description: "Web uygulamaları ve okul projeleri: Ders Çınarı, Gürkan Mobilya, Zirve Sanayi ve daha fazlası.",
 });
 
 export default function ProjectsPage() {
@@ -14,7 +14,7 @@ export default function ProjectsPage() {
     <div className="mx-auto max-w-5xl space-y-10 px-4 py-12 sm:px-8">
       <header className="space-y-3">
         <h1 className="text-4xl font-bold tracking-tight">Projeler</h1>
-        <p className="text-muted">Web ve mobil uygulamalar, okul projeleri ve öğrenme sürecimden örnekler.</p>
+        <p className="text-muted">Web uygulamaları, okul projeleri ve öğrenme sürecimden örnekler.</p>
       </header>
 
       <section className="space-y-4" aria-labelledby="web-uygulamalari">
