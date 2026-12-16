@@ -81,3 +81,14 @@ Yusuf bu projeyi yaparken öğreniyor.
 - Commit mesajları **İngilizce**, Conventional Commits formatında, emir kipinde ve kısa yazılır: `feat: add blog list page`, `fix: ...`, `docs: ...`, `chore: ...`. Yusuf İngilizcesini geliştiriyor; mesajı önerirken Türkçe anlamını da yaz.
 - Proje dokümanları (CLAUDE.md, PLAN.md) ve açıklamalar Türkçe.
 - `.env` dosyaları ve secret'lar commit edilmez. Repo public.
+
+## Kurulu Claude eklentileri (kullanıcı seviyesinde, her projede aktif)
+- **superpowers**: yeni özellikte `brainstorming` → `writing-plans` → test odaklı geliştirme; hata ayıklamada `systematic-debugging`; bitirmeden önce `verification-before-completion`.
+- **claude-mem**: oturumlar arası hafıza. Önceki işi sormadan önce `mem-search` ile ara.
+- **claude-code-setup**: `claude-automation-recommender` bu projeye hook/skill/MCP önerir. Sadece Yusuf isteyince çalıştır.
+- **frontend-design**: yeni UI ya da görsel yön işlerinde kullan.
+
+**Çakışma kuralı:** Yukarıdaki "Çalışma şekli" bu eklentilerin varsayılanlarından önce gelir.
+- superpowers plan/test akışını kullan ama kodu Yusuf yazar. Claude planı ve testi anlatır, Yusuf uygular.
+- frontend-design için de "Tasarım değişikliği kuralı" geçerli: `!important` yok, token'lar yerinde değişir, eski kod silinir.
+- Commit ve push kendiliğinden yapılmaz (superpowers'ın branch/commit adımları dahil). Bir adımın tüm parçaları bitince Yusuf'a sor.

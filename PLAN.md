@@ -171,3 +171,28 @@ Kodlama ve kontroller Codex'te. Vaka, ana sayfa girişi ve blog metinlerini Yusu
 | R7  | Kişisel verinin ifşası                                                                      | CV'nin web sürümünde telefon ve adres yok.                                                      |
 | R9  | **Ölçüldü (2026-11-16):** Yusuf'un ağından `*.pages.dev` adreslerine (Ders Çınarı'nınki dahil) TCP/curl ile ulaşılamıyor, tarayıcı (muhtemelen HTTP/3) açabiliyor. `derscinari.com` sorunsuz. pages.dev linki paylaşılırsa bazı ziyaretçiler siteyi açamayabilir. Aynı ağdan `*.vercel.app`, `*.github.io`, `*.netlify.app` ve `derscinari.com` erişilebilir. | Hosting Vercel'e alındı. vercel.app de engellenirse: domain ya da netlify/github.io. |
 | R8  | **Ölçüldü (2026-11-16), sorun gerçek:** Vercel uzantısız `opengraph-image` dosyalarını `Content-Type: application/octet-stream` ile sunuyor. LinkedIn/Facebook görseli reddedebilir. | **Karar:** Blok 4'te `opengraph-image.tsx` yerine `og.png/route.tsx` route handler'ları (çıktı `out/og.png`, uzantılı, her sunucuda doğru tür). `og:image` `generateMetadata` ile elle yazılır. `vercel.json` ile çözülmedi çünkü platforma bağlı kalırdı. |
+
+## 13 Aralık 2026 — Yazılım günlüğü
+
+Yusuf, YouTube ve ayrı Instagram hesabını kendisi açınca devam edilecek. Hedef kullanıcı adı `@yusufgurkan.dev` (müsaitlik doğrulanmadı), görünen ad Yusuf Gürkan. Bütçe 0 TL. Site yusufgurkan.vercel.app adresinde kalacak. Alan adı satın alınmayacak.
+
+Amaç yapılan işleri belgelemek, yeni insanlarla tanışmak ve portföyü tanıtmak. Haftada bir ortak Reels/Shorts denemesi. Yüz görünmeyecek. Yusuf kendi sesini, masa ve çalışma ortamı çekimlerini, gerçek proje kayıtlarını kullanacak. Yapay zekâ giriş, geçiş ve altyazılara destek olabilir. LinkedIn’de blog yazıları paylaşılabilir, videolar otomatik aktarılmayacak.
+
+Hesaplar açılınca önce sarı, krem ve siyah YG logosu, kanal bannerı ve kısa terminal girişi hazırlanacak. İlk video “Yazılım günlüğü 001” yaklaşık 35 saniye. Terminal açılışı, masa çekimi, Ders Çınarı, Zirve Sanayi ve Gürkan Mobilya ekranları, kod editörü, kişisel site ve YG kapanışı. Kayıtlarda özel veriler gizlenecek. Seslendirme ve kurgu hesaplar açıldıktan sonra netleştirilecek.
+
+## 13 Aralık 2026 — Kişisel site yayın özeti
+
+Önceki görev listelerinde aynı konular için bu özet geçerli. Site https://yusufgurkan.vercel.app üzerinde yayında. Son site commit'i 7586588. Sanity içerikleri Git dışında.
+
+- 18bc027 — Blog tasarımı, kategoriler, okuma süresi, ilgili projeler ve paylaşım bağlantıları. Sanity'de mezuniyet sonrası projeler, Ders Çınarı'nın genetik algoritması ve servis bakım formu üzerine üç yazı yayımlandı. Yayın testi taslağa taşındı. Sanity yayınıyla Vercel dağıtımı doğrulandı. Yusuf, bilinen proje deneyimlerinden yola çıkarak blog metinlerini yazma işini devretti.
+- 566d34f — Ana sayfa ve sağ panel yenilendi. Her grupta en fazla dört kayıt var. Yayın kontrolünde üç yazı, dört GitHub deposu ve bir LinkedIn gönderisi görüldü. GitHub derlemede güncelleniyor. LinkedIn bağlantıları Sanity ana sayfa alanından elle ekleniyor.
+- 9b1f56f, e7cec16, 81d60c4 — Proje metinleri ve galerileri yenilendi. Projelerde gerçek site ekranları, blogda çizimler tercih edildi. Ders Çınarı galerisinde yalnızca açık temalı masaüstü görüntüleri kullanılacak. Telefon görseli kaldırıldı.
+- 7586588 — Next.js favicon yerine sarı YG simgeleri yayımlandı. ICO, SVG ve Apple simgesi canlıda doğrulandı.
+- Lint, üretim derlemesi ve Chrome'da farklı genişliklerde düzen kontrolleri geçti. Son değişikliklerden sonra fiziksel telefon, Lighthouse ve Search Console kontrolleri doğrulanmadı.
+
+### Öneriler (henüz uygulanmadı)
+
+1. Sanity'deki “Zırve Sanayi” etiketini ve yayımlanmış metinleri “Zirve Sanayi” yazımı için kontrol et. Mevcut adresleri koru.
+2. İlgili proje sayfalarından blog yazılarına geri bağlantı ekle. Proje sonlarına kısa bir e-posta çağrısı koy.
+3. Eklenen görsellerden sonra mobil Lighthouse, klavye kullanımı ve LinkedIn paylaşım önizlemelerini kontrol et.
+4. İlk video yayımlandığında ilgili proje sayfasına video bağlantısı ekle. Sosyal medya planı yukarıda. Hesapları Yusuf açacak.
