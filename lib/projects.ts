@@ -86,3 +86,88 @@ export const projects: readonly Project[] = [
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);
 }
+
+export type ProjectLink = { label: string; href: string };
+
+export type LinkedProject = {
+  name: string;
+  description: string;
+  technologies: string;
+  links: readonly ProjectLink[];
+};
+
+export type ProjectGroup = {
+  title: string;
+  projects: readonly LinkedProject[];
+};
+
+const github = (repo: string): ProjectLink => ({
+  label: "GitHub",
+  href: `https://github.com/yusufgurkan/${repo}`,
+});
+
+export const projectGroups: readonly ProjectGroup[] = [
+  {
+    title: "Mobil uygulamalar",
+    projects: [
+      {
+        name: "Ders Çınarı Mobil",
+        description: "Ders Çınarı’nın React Native ile geliştirilen mobil uygulaması. Kaynak kodu gizli.",
+        technologies: "Expo · React Native · TypeScript · Supabase",
+        links: [],
+      },
+      {
+        name: "English Reader",
+        description: "İngilizce kitap okuyarak kelime öğrenme uygulaması: reklamsız ve internetsiz çalışmayı hedefleyen Expo / React Native projesi (geliştiriliyor).",
+        technologies: "Expo · React Native · TypeScript",
+        links: [github("english-reader")],
+      },
+    ],
+  },
+  {
+    title: "Okul projeleri",
+    projects: [
+      {
+        name: "Orman yangını tespiti",
+        description: "CNN ile orman yangını tespiti: TensorFlow/Keras modeli ve Flask web arayüzü (Sinir Ağları final projesi).",
+        technologies: "Python · TensorFlow · Keras · Flask",
+        links: [github("wildfireDetection")],
+      },
+      {
+        name: "Psikiyatri acil servisi simülasyonu",
+        description: "Psikiyatri acil servisi için karar destek sistemi ve kesikli olay simülasyonu: triyaj, kapasite planlama ve bekleme süresi analizi (takım projesi).",
+        technologies: "Next.js · FastAPI · SimPy · Python",
+        links: [github("psikiyatri-sim")],
+      },
+      {
+        name: "NetScan",
+        description: "Yerel ağ cihazlarını keşfeden, açık portları tarayan ve risk analizi yapan güvenlik denetim paneli (Bilgisayar Ağ Güvenliği final projesi).",
+        technologies: "Python · Streamlit · Scapy",
+        links: [github("NetScan")],
+      },
+      {
+        name: "FuzzyBrake-F1",
+        description: "STA (Smart Traction Assistant): Formula 1 için bulanık mantık tabanlı çekiş ve fren destek sistemi.",
+        technologies: "Python · Streamlit · scikit-fuzzy",
+        links: [github("FuzzyBrake-F1")],
+      },
+    ],
+  },
+  {
+    title: "Öğrenme sürecinden",
+    projects: [
+      {
+        name: "CS:GO tanıtım sitesi",
+        description: "HTML, CSS ve JavaScript ile hazırlanan web dersi final ödevi (Aralık 2022).",
+        technologies: "HTML · CSS · JavaScript",
+        links: [github("GameIntroduction")],
+      },
+      {
+        name: "Canlı saat ve karşılama ekranı",
+        description: "Kodluyoruz Frontend Web Development Patikası JavaScript 1. ödevi.",
+        technologies: "JavaScript",
+        links: [github("javascript-saat-odevi")],
+      },
+    ],
+  },
+];
