@@ -75,7 +75,7 @@ export const projects: readonly Project[] = [
     tone: "violet",
     image: {
       src: "/projeler/kartlar/zirve-sanayi.webp",
-      alt: "Zirve Sanayi açılış sayfasında servis geçmişi tanıtımı ve telefon önizlemesi",
+      alt: "Zirve Sanayi açılış sayfasında servis geçmişi tanıtımı ve üç boyutlu araç modeli",
       width: 1360,
       height: 850,
     },
