@@ -1,6 +1,7 @@
 import { DeskArt } from "@/components/home/desk-art";
 import { PostList } from "@/components/blog/post-list";
 import Link from "next/link";
+import { IntroFilm } from "@/components/home/intro-film";
 import { Services } from "@/components/home/services";
 import { SkillGroups } from "@/components/home/skill-groups";
 import { ActivityPanel } from "@/components/layout/activity-panel";
@@ -48,6 +49,7 @@ export default async function Home() {
                   Projenizi konuşalım <span aria-hidden="true">↗</span>
                 </a>
               )}
+              <IntroFilm />
               {cvHref && <a href={cvHref} className="action-link">CV (PDF)</a>}
             </div>
             </div>

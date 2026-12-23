@@ -45,5 +45,6 @@ export const site = {
   social: [
     { label: "GitHub", href: `https://github.com/${githubUsername}` },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/yusuf-gurkan/" },
+    { label: "YouTube", href: "https://www.youtube.com/@yusufgrknn" },
   ],
 } as const;
